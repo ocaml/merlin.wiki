@@ -165,7 +165,7 @@ corresponding file.
 ## Getting further
 
 ### Configuring your project
-Or "*why doesn't merlin know about my other files?*"
+Or " *why doesn't merlin know about my other files?* "
 
 By default, when you edit a file in a directory `foo/` merlin will add `foo/` to
 its load path. As your projects grow however, your files will often be spread
@@ -192,7 +192,7 @@ There is a lot more to `.merlin` files than just `S` and `B`. Have a look at
 [the power guide to .merlin](dot-merlin-advanced) to know more.
 
 ### Using libraries
-Or "*merlin complains about 'Unbound module Core'*"
+Or " *merlin complains about 'Unbound module Core'* "
 
 When you want to use external libraries that you installed with findlib (that's
 the case when you install them with opam) you need to tell merlin which ones you
@@ -210,7 +210,7 @@ For example :
 
 
 ### Using syntax extensions
-Or "*merlin complains about 'Unbound value lwt'*"
+Or " *merlin complains about 'Unbound value lwt'* "
 
 Merlin has specifics support for syntax extensions, however not all are enabled
 by default. Those who aren't enabled are the one introducing new keywords, lwt
@@ -222,8 +222,8 @@ provided).
 Or you can set them in your .merlin with the `EXT` directive.
 
 ### Resynchronizing merlin with your project
-Or "*I've changed the interface of a module of my project, why doesn't merlin
-pick it up?*"
+Or " *I've changed the interface of a module of my project, why doesn't merlin
+pick it up?* "
 
 If you have changed the interface of an other module of your project, and want
 merlin to know about it, you need to call `:Reload` after having recompiled your
