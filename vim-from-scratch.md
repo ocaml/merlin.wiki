@@ -40,6 +40,12 @@ That not only adds merlin to your runtime path, but will always pick the version
 corresponding to your opam switch without you needing to modify your config
 (assuming you install merlin on each of your switches).
 
+Note that you need to run :
+
+    :execute "helptags " . substitute(system('opam config var share'),'\n$','','''') .  "/ocamlmerlin"
+
+manually to update the documentation.
+
 Thanks to Gabriel Kerneis for this contribution.
 
 ### From git
