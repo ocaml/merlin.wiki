@@ -1,5 +1,3 @@
-# Dummies guide to setup merlin with vim.
-
 This document is a work in progress, any feedback or addition is welcomed.
 
 ## Minimal vim setup
@@ -249,4 +247,15 @@ They are called `omake-merlin` and `jenga-merlin` respectively.
 
 ## Troubleshooting
 
-(TODO) MERLIN\_LOG, -debug flag, creating issues
+If merlin doesn't seem to work for you, here are a few things you can do to
+understand what's going wrong :
+
+Ensure merlin (the executable, named "ocamlmerlin") is indeed running, and if
+it's not make sure that the merlin plugin is loaded. You can use `:scriptnames`
+to have a list of the loaded script files.  
+If it's not, then check that it indeed is in vim's path (`:set rtp?`)
+
+That should be enough to ensure that merlin is indeed running (or to identify
+the problem, if it wasn't).
+
+TODO: continue.
