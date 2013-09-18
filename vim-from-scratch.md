@@ -4,10 +4,14 @@ This document is a work in progress, any feedback or addition is welcomed.
 
 ## Minimal vim setup
 
-(TODO)
+To successfully use merlin from vim, you need to have an already configured
+vim setup. The bare vim installation from your system won't do (a bunch of stuff
+need to be activated: syntax, plugin, etc.).
 
-- filetype
-- plugin on
+If it's your first time with vim, you should probably document yourself
+somewhere else before reading the rest of this page.
+If however you wish to continue in a hurry, you can still start by installing
+Tim Pope's [vim-sensible](https://github.com/tpope/vim-sensible).
 
 ## Adding merlin to the mix
 
@@ -224,8 +228,10 @@ for example.
 
 Again you can choose to enable/disable these on a per-session basis with
 `:ExtEnable` and `:ExtDisable` again followed by a name (completion is once more
-provided).
+provided).  
 Or you can set them in your .merlin with the `EXT` directive.
+
+To force merlin to refresh it's internal buffer afterwards just use `:e %`.
 
 ### Resynchronizing merlin with your project
 Or " *I've changed the interface of a module of my project, why doesn't merlin
