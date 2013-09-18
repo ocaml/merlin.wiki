@@ -108,8 +108,9 @@ with merlin's vim plugin (so: `:h merlin.txt` or directly from
 
 While coding, you can query Merlin for the type of expressions. You just need
 to place your cursor on the expression you want type, and call `:TypeOf` (which
-is bound by default en `<Localleader>t`) and vim should then display the type in
-the command line, and highlight the considered expression.
+is bound by default en `<Localleader>t`, see `:h localleader`) and vim should
+then display the type in the command line, and highlight the considered
+expression.
 
 For example:
 
@@ -148,8 +149,8 @@ the identifier you gave him, several things might explain that:
 
 1. you are asking him for the definition of something defined in an other file
    and:
-   - either that file is not in the load path of merlin (you need to setup a
-     .merlin!)
+   - either that file is not in the load path of merlin (you need to
+     setup a .merlin!)
    - or you didn't compile with -bin-annot.
 2. you are asking him for the definition of something local to your file but the
    place where that thing is defined doesn't parse or doesn't typecheck, and the
@@ -163,7 +164,76 @@ corresponding file.
 
 ## Getting further
 
-(TODO) `:Reload`, findlib packages, syntax extensions, .merlin
+### Configuring your project
+Or "*why doesn't merlin know about my other files?*"
+
+By default, when you edit a file in a directory `foo/` merlin will add `foo/` to
+its load path. As your projects grow however, your files will often be spread
+among several (sub)directories, at this point you will need to inform merlin
+about the structure of your project.
+
+To do that, you need to create a `.merlin` file at the root of your project.
+A `.merlin` file will look something like :
+
+    # structure of my awesome project
+    S src
+    S src/foo
+    S src/bar
+
+    B _build/src
+    B _build/src/foo
+    B _build/src/bar
+
+The `S` directive tells merlin where to find source files (for you use with the
+`:ML` and `:MLI` commands) and the `B` tells it where to find cmi (used for
+basically everything) and cmt (used for :Locate) files.
+
+There is a lot more to `.merlin` files than just `S` and `B`. Have a look at
+[the power guide to .merlin](dot-merlin-advanced) to know more.
+
+### Using libraries
+Or "*merlin complains about 'Unbound module Core'*"
+
+When you want to use external libraries that you installed with findlib (that's
+the case when you install them with opam) you need to tell merlin which ones you
+use.
+
+You can do that on a per-session basis using the `:Use` command followed by the
+name of the package (completion on packages name is provided, but you can always
+call `ocamlfind list` from a shell to have the list of installed packages).
+
+Or you can set it once and for all for your project by adding the directive
+`PKG` followed by packages name to the .merlin of your project.
+For example :
+
+    PKG core,lwt
+
+
+### Using syntax extensions
+Or "*merlin complains about 'Unbound value lwt'*"
+
+Merlin has specifics support for syntax extensions, however not all are enabled
+by default. Those who aren't enabled are the one introducing new keywords, lwt
+for example.
+
+Again you can choose to enable/disable these on a per-session basis with
+`:ExtEnable` and `:ExtDisable` again followed by a name (completion is once more
+provided).
+Or you can set them in your .merlin with the `EXT` directive.
+
+### Resynchronizing merlin with your project
+Or "*I've changed the interface of a module of my project, why doesn't merlin
+pick it up?*"
+
+If you have changed the interface of an other module of your project, and want
+merlin to know about it, you need to call `:Reload` after having recompiled your
+project (the cmi needs to be updated!).
+Note that this is done automatically if you call you compile through the `:make`
+vim command.
+
+For people using OMake or jenga's polling, wrapper scripts are provided to
+notify merlin at the end of each successful compilation cycle.
+They are called `omake-merlin` and `jenga-merlin` respectively.
 
 ## Troubleshooting
 
