@@ -214,7 +214,7 @@ Or you can set it once and for all for your project by adding the directive
 `PKG` followed by packages name to the .merlin of your project.
 For example :
 
-    PKG core,lwt
+    PKG core lwt
 
 
 ### Using syntax extensions
