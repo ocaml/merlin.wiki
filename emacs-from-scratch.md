@@ -1,3 +1,4 @@
+
 There are two ways of installing merlin: through opam and manually. If
 you do not wish to try the development version, it is recommanded to install merlin through opam.
 
@@ -105,8 +106,89 @@ Merlin reports warning too (with a `?`) but you can tell it to ignore
 them by issuing:
 
     (setq merlin-report-warnings nil)
+
+Synchronization due to merlin commands do not report errors and
+warnings.
+
+Completion
+----------
+
+The emacs mode provides two ways of completing expressions:
+
+- `completion-at-point`: the native completion engine of emacs
+- `auto-complete`: a fancier completion system
+
+### Completion at point
+
+Completion using `completion-at-point` should work out of the box. To
+try it, for instance type `Array.ma` followed by `M-x
+completion-at-point` (bound to `M-tab` in recent version of emacs), it
+will display a completion buffer with the different candidates and
+their types.
+
+Moreover, `completion-at-point` will display the type of the ident you
+are typing even if it is not a complete match (for instance a first
+call after having typed `Array.map` will display the type of
+`Array.map` and a second call will pop up the completion buffer).
+
+### Auto-complete
+
+To use merlin with auto-complete you will need to have installed
+auto-complete. This guide does not cover the installation of
+auto-complete (but a `M-x package-install<RET>auto-complete<RET>`
+should do).
+
+By default, if auto-complete is installed, merlin will only register a
+source named `merlin-ac-source` and do nothing about it. If you issue:
+
+    (setq merlin-use-auto-complete-mode t)
     
-Finally, synchronization by default ignores errors in the current
-phrase because it might not be complete yet. If you want to check also
-for errors in the current phrase you can use `C-c C-RET`
-(`merlin-to-point`).
+it will enable auto-complete in merlin buffers and add the merlin
+source to the default sources. You can now use auto-complete as you
+usually do.
+
+On top of that merlin defines a binding `C-c <tab>`
+(`merlin-try-complete`) that calls explicitly auto-complete.
+
+Finally, during a completion you can run `C-c C-l` to go to the
+definition of the selected candidate.
+
+Getting the types of expressions
+--------------------------------
+
+To get the type of ident under the cursor, issue `C-c C-t`
+(`merlin-type-enclosing`). It will highlight the ident and display its
+type. You can then call `C-<up>` (and `C-<down>`) to climb the typed
+tree and see type of bigger expressions surrounding the cursor.
+
+If there is a region, it will instead display the type of the region.
+
+Further calls to `C-c C-t` will improve the verbosity of the displayed
+type, by expanding aliases.
+
+`C-c t` (`merlin-type-expr`) allow you to enter expression and display
+its type.
+
+Navigation
+----------
+
+You can navigate between phrases using `C-c C-n`
+(`merlin-phrase-next`) and `C-c C-p` (`merlin-phrase-prev`).
+
+Locate
+------
+
+On an identifier you can type `C-c C-l` (`merlin-locate`) that will
+jump to the definition (or binding location) of the identifier.
+
+If the identifier is defined in another file, then you need compile
+your code with `bin-annot` to provide merlin with the `.cmt`s
+
+Other
+-----
+
+To refresh the `.cmi` cache of merlin (after a compilation for
+instance), issue `C-c C-u` (`merlin-refresh`). If you want to restart
+the merlin processus, issue `C-c r` (`merlin-restart-process`).
+
+You can load a findlib package using `C-c l` (`merlin-use`).
