@@ -192,3 +192,33 @@ instance), issue `C-c C-u` (`merlin-refresh`). If you want to restart
 the merlin processus, issue `C-c r` (`merlin-restart-process`).
 
 You can load a findlib package using `C-c l` (`merlin-use`).
+
+Configuring your project
+------------------------
+
+Or " *why doesn't merlin know about my other files?* "
+
+By default, when you edit a file in a directory `foo/` merlin will add `foo/` to
+its load path. As your projects grow however, your files will often be spread
+among several (sub)directories, at this point you will need to inform merlin
+about the structure of your project.
+
+To do that, you need to create a `.merlin` file at the root of your project.
+A `.merlin` file will look something like :
+
+    # structure of my awesome project
+    S src
+    S src/foo
+    S src/bar
+
+    B _build/src
+    B _build/src/foo
+    B _build/src/bar
+
+The `S` directive tells merlin where to find source files and the `B`
+tells it where to find cmi (used for basically everything) and cmt
+(used for `merlin-locate`) files.
+
+There is a lot more to `.merlin` files than just `S` and `B`. Have a look at
+[the power guide to .merlin](dot-merlin-advanced) to know more.
+
