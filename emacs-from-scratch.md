@@ -1,6 +1,5 @@
-
 There are two ways of installing merlin: through opam and manually. If
-you do not wish to try the development version, it is recommanded to install merlin through opam.
+you do not wish to try the development version, it is recommended to install merlin through opam.
 
 
 Installing merlin and its emacs mode with opam
