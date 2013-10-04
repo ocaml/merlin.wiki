@@ -84,7 +84,7 @@ that position to compute the answer to your query.
 Upon saving emacs will ask merlin about all the errors (of syntax or type) in
 your buffer, and display them to you.
 If your buffer contains error the erroneous chunks of the buffer will indeed be
-highlighted and emacs will display markers in the margin (`!' for errors, `?'
+highlighted and emacs will display markers in the margin (`!` for errors, `?`
 for warnings').
 
 You can jump to errors using the `merlin-next-error` command (`C-c C-x` by
@@ -158,11 +158,26 @@ Merlin also provide a way to switch between files of your project using the
 commands `merlin-switch-to-ml` / `merlin-switch-to-mli`, these will prompt you
 for a (toplevel) module name, and will then open the associated ml[i] file.
 
-And last but not least : the command `merlin-locate` when called on an
-identifier will try to bring you to the place were it is introduced (i.e.
-defined or bound).
-Note that if the identifier is defined in another file, then you need compile
-your code with `-bin-annot` to provide merlin with `.cmt` files.
+And last but not least : the command `merlin-locate` (bound to `C-c C-l` by
+default) when called on an identifier will try to bring you to the place were
+it is introduced (i.e.  defined or bound).  
+You can also use that facility from auto-complete completion menu, issuing `C-c
+C-l` when that menu is open will call the locate command on the highlighted
+suggestion.
+
+Note that it might happen that merlin fails to find the definition location of
+the identifier you gave him, several things might explain that:
+
+1. you are asking him for the definition of something defined in an other file
+   and:
+   - either that file is not in the load path of merlin (you need to
+     setup a .merlin!)
+   - or you didn't compile with -bin-annot.
+2. you are asking him for the definition of something local to your file but the
+   place where that thing is defined doesn't parse or doesn't typecheck, and the
+   identifier is not present in the environment
+
+If it doesn't work, but none of the above explains why, open an issue!
 
 Getting further
 ---------------
