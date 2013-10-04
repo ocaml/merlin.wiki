@@ -1,13 +1,11 @@
+This document is a work in progress, any feedback or addition is welcomed.
+
 There are two ways of installing merlin: through opam and manually. If
 you do not wish to try the development version, it is recommended to install merlin through opam.
 
 
 Installing merlin and its emacs mode with opam
-==============================================
-
-
-Installing merlin
------------------
+----------------------------------------------
 
 To install merlin with opam just issue
 
@@ -17,27 +15,19 @@ It should download and install the last release of merlin. To check
 that merlin is indeed installed (and that you have a well configured
 opam) you can try to run `ocamlmerlin`.
 
-Configuring emacs
------------------
+Then add the following at the end of your emacs configuration file (for instance `~/.emacs.el`) :
 
-Add at the end of your emacs configuration file (for instance `~/.emacs.el`)
-
-    (add-to-list 'load-path (concat (replace-regexp-in-string "\n$" "" (shell-command-to-string "opam config var prefix")) "/share/emacs/site-lisp"))
+    (setq opam-share (substring (shell-command-to-string "opam config var share") 0 -1))
+    (add-to-list 'load-path (concat opam-share "/emacs/site-lisp"))
     (require 'merlin)
 
-Then whenever you start emacs, merlin will be loaded. Try it by
-issuing (in emacs) `M-x merlin-version` (`M-x` stands for `Alt+x`). It
-should display the version of merlin you are using.
+Then whenever you start emacs, merlin will be loaded. Try it by issuing (in
+emacs) `M-x merlin-version`. It should display the version of merlin you are using.
 
 You can now skip the next section and play with merlin.
 
 Installing merlin manually
-==========================
-
-You can also (if you're interested in the bleeding edge feature or want to contribute) install the version form source
-
-Compilation
------------
+--------------------------
 
 To compile and install merlin, the process is standard:
 
@@ -47,35 +37,30 @@ To compile and install merlin, the process is standard:
     make
     sudo make install
 
-You can specify any path for the prefix, and merlin will install
-itself in this directory (the default being `/usr/local`).
+You can specify any path for the prefix, and merlin will install itself in this
+directory (the default being `/usr/local`).
 
-You can now run `ocamlmerlin` to check if the installation is
-successful.
+You can now run `ocamlmerlin` to check if the installation is successful.
 
-Configuring emacs
------------------
-
-The process is similar to the installation with opam, you have to append to your emacs configuration file (for instance `~/.emacs.el`):
+The process is similar to the installation with opam, you have to append to your
+emacs configuration file (for instance `~/.emacs.el`):
 
     (add-to-list 'load-path "<PREFIX>/share/emacs/site-lisp")
     (require 'merlin)
 
-where `<PREFIX>` is the prefix you specified to the configure script
-of merlin in the previous step. You can now restart emacs and check if that worked by issuing `M-x merlin-version`.
+where `<PREFIX>` is the prefix you specified to the configure script of merlin
+in the previous step. You can now restart emacs and check if that worked by
+issuing `M-x merlin-version`.
 
 Discovering the emacs mode
-==========================
-
-Enabling the mode
------------------
+--------------------------
 
 To enable the mode, issue (in a ML buffer, merlin works only on implementations):
 
     M-x merlin-mode
     
-If you wish to enable merlin whenever you open a ML buffer you can put
-in your configuration file:
+If you wish to enable merlin whenever you open a ML buffer you can put the
+following in your configuration file:
 
     (add-hook 'tuareg-mode-hook 'merlin-mode)
 
@@ -85,115 +70,119 @@ if you are using tuareg, or
     
 if you are using the caml-mode.
 
-Overview: synchronization
--------------------------
+### Synchronization and error reporting
 
-Merlin works by synchronizing your buffer with a toplevel, and
-querying the toplevel to get the type of expressions or to provide
-completion. Synchronization is done on saving the buffer or before
-performing any query. The synchronization is done up to the phrase
-containg the position of the cursor.
+Merlin works by synchronizing your buffer with a toplevel, and querying the
+toplevel to get the type of expressions or to provide completion.
+Synchronization is done automatically when you save your before, and when you
+call a command.
 
-This feature gives you already a lot of powers as synchronizing
-detects and reports errors. For instance, if you save your file and
-there is an error before the cursor, then it will be reported by a `!`
-in the margin and it will highlight the expression causing the
-error. You can go there by pressing `C-c C-x` (`merlin-next-error`),
-and it will display the error message.
+When calling a command emacs and merlin will reconcile their view of the buffer
+up to your cursor position, that way merlin will use the environment active at
+that position to compute the answer to your query.
 
-Merlin reports warning too (with a `?`) but you can tell it to ignore
-them by issuing:
+Upon saving emacs will ask merlin about all the errors (of syntax or type) in
+your buffer, and display them to you.
+If your buffer contains error the erroneous chunks of the buffer will indeed be
+highlighted and emacs will display markers in the margin (`!' for errors, `?'
+for warnings').
+
+You can jump to errors using the `merlin-next-error` command (`C-c C-x` by
+default).
+
+Note the you can tell merlin not to report warnings using:
 
     (setq merlin-report-warnings nil)
 
-Synchronization due to merlin commands do not report errors and
-warnings.
+One last point, you can force merlin to synchronize up to the point by using the
+command `merlin-to-point`, then only errors before the cursor will show up.
 
-Completion
-----------
+### Completion
 
 The emacs mode provides two ways of completing expressions:
 
 - `completion-at-point`: the native completion engine of emacs
-- `auto-complete`: a fancier completion system
+- `auto-complete`: a fancier completion system, installed by default on emacs
+  24, and available on marmalade.
 
-### Completion at point
+Completion using `completion-at-point` should work out of the box. To try it,
+for instance type `List.m` followed by `M-x completion-at-point` (bound to
+`M-tab` by default in emacs 24), it will display a completion buffer with the
+different candidates and their types.
 
-Completion using `completion-at-point` should work out of the box. To
-try it, for instance type `Array.ma` followed by `M-x
-completion-at-point` (bound to `M-tab` in recent version of emacs), it
-will display a completion buffer with the different candidates and
-their types.
+See:
 
-Moreover, `completion-at-point` will display the type of the ident you
-are typing even if it is not a complete match (for instance a first
-call after having typed `Array.map` will display the type of
-`Array.map` and a second call will pop up the completion buffer).
+![emacs completion at point](emacs-compl-at-point.png)
 
-### Auto-complete
 
-To use merlin with auto-complete you will need to have installed
-auto-complete. This guide does not cover the installation of
-auto-complete (but a `M-x package-install<RET>auto-complete<RET>`
-should do).
-
-By default, if auto-complete is installed, merlin will only register a
-source named `merlin-ac-source` and do nothing about it. If you issue:
+By default, if auto-complete is installed, merlin will only register a source
+named `merlin-ac-source` and do nothing about it. If you issue:
 
     (setq merlin-use-auto-complete-mode t)
     
-it will enable auto-complete in merlin buffers and add the merlin
-source to the default sources. You can now use auto-complete as you
-usually do.
+it will enable auto-complete in merlin buffers and add the merlin source to the
+default sources. You can now use auto-complete as you usually do.  
+On top of that merlin defines a binding `C-c <tab>` (`merlin-try-complete`)
+that calls explicitly auto-complete.
 
-On top of that merlin defines a binding `C-c <tab>`
-(`merlin-try-complete`) that calls explicitly auto-complete.
+Using auto-complete-mode you should see something looking like this:
 
-Finally, during a completion you can run `C-c C-l` to go to the
-definition of the selected candidate.
+![emacs auto complete mode](emacs-ac.png)
 
-Getting the types of expressions
---------------------------------
+### Getting the types of expressions
 
-To get the type of ident under the cursor, issue `C-c C-t`
-(`merlin-type-enclosing`). It will highlight the ident and display its
-type. You can then call `C-<up>` (and `C-<down>`) to climb the typed
-tree and see type of bigger expressions surrounding the cursor.
+To get the type of ident under the cursor, call `merlin-type-enclosing` (bound
+to `C-c C-t` by default). It will highlight the ident and display its type.
+You can then call `C-<up>` (and `C-<down>`) to climb the typed tree and see type
+of bigger expressions surrounding the cursor.
 
-If there is a region, it will instead display the type of the region.
+The result should look something like this :
+
+![emacs type enclosing](emacs-type.png)
+
+If there is an active region, it will instead display the type of the region.
 
 Further calls to `C-c C-t` will improve the verbosity of the displayed
 type, by expanding aliases.
 
-`C-c t` (`merlin-type-expr`) allow you to enter expression and display
-its type.
+Also, note that `merlin-type-expr` (`C-c t` by default) will prompt you for an
+arbitrary expression and will try to type it in the context active at your
+cursor position.
 
-Navigation
-----------
+### Source browsing
 
-You can navigate between phrases using `C-c C-n`
-(`merlin-phrase-next`) and `C-c C-p` (`merlin-phrase-prev`).
+First you can navigate between phrases of your buffer using `merlin-phrase-next`
+(`C-c C-n`) and `merlin-phrase-prev` (`C-c C-p`).
 
-Locate
-------
+Merlin also provide a way to switch between files of your project using the
+commands `merlin-switch-to-ml` / `merlin-switch-to-mli`, these will prompt you
+for a (toplevel) module name, and will then open the associated ml[i] file.
 
-On an identifier you can type `C-c C-l` (`merlin-locate`) that will
-jump to the definition (or binding location) of the identifier.
+And last but not least : the command `merlin-locate` when called on an
+identifier will try to bring you to the place were it is introduced (i.e.
+defined or bound).
+Note that if the identifier is defined in another file, then you need compile
+your code with `-bin-annot` to provide merlin with `.cmt` files.
 
-If the identifier is defined in another file, then you need compile
-your code with `bin-annot` to provide merlin with the `.cmt`s
+Getting further
+---------------
 
-Other
------
+### Resynchronizing merlin with your project
+Or " *I've changed the interface of a module of my project, why doesn't merlin
+pick it up?* "
 
-To refresh the `.cmi` cache of merlin (after a compilation for
-instance), issue `C-c C-u` (`merlin-refresh`). If you want to restart
-the merlin processus, issue `C-c r` (`merlin-restart-process`).
+If you have changed the interface of an other module of your project, and want
+merlin to know about it, you need to refresh its `.cmi` cache using
+`merlin-refresh` (bound to `C-c C-u` by default).
 
-You can load a findlib package using `C-c l` (`merlin-use`).
+For people using OMake or jenga's polling, wrapper scripts are provided to
+notify merlin at the end of each successful compilation cycle.
+They are called `omake-merlin` and `jenga-merlin` respectively.
 
-Configuring your project
-------------------------
+If you want to restart the merlin processus, issue `merlin-restart-process`
+(bound to `C-c r`).
+
+### Configuring your project
 
 Or " *why doesn't merlin know about my other files?* "
 
@@ -221,3 +210,36 @@ tells it where to find cmi (used for basically everything) and cmt
 There is a lot more to `.merlin` files than just `S` and `B`. Have a look at
 [the power guide to .merlin](dot-merlin-advanced) to know more.
 
+### Using libraries
+Or " *merlin complains about 'Unbound module Core'* "
+
+When you want to use external libraries that you installed with findlib (that's
+the case when you install them with opam) you need to tell merlin which ones you
+use.
+
+You can do that on a per-session basis using the `merlin-use` command which will
+prompt you for a package name (completion on packages name is provided, but you
+can always call `ocamlfind list` from a shell to have the list of installed
+packages).
+
+Or you can set it once and for all for your project by adding the directive
+`PKG` followed by packages name to the .merlin of your project.
+For example :
+
+    PKG core lwt
+
+
+### Using syntax extensions
+Or " *merlin complains about 'Unbound value lwt'* "
+
+Merlin has specifics support for syntax extensions, however not all are enabled
+by default. Those who aren't enabled are the one introducing new keywords, lwt
+for example.
+
+You can activate these by using the `EXT` directive in the .merlin of your
+project.
+
+Troubleshooting
+---------------
+
+TODO.
