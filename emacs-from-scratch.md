@@ -129,6 +129,10 @@ Using auto-complete-mode you should see something looking like this:
 
 ![emacs auto complete mode](emacs-ac.png)
 
+If you don't like auto-complete triggering completion after a few characters, you should consider setting:
+
+    (setq ac-start-auto nil)
+
 ### Getting the types of expressions
 
 To get the type of ident under the cursor, call `merlin-type-enclosing` (bound
