@@ -86,7 +86,9 @@ Merlin knows about the syntax and type errors of your code. And it can tell vim
 about it.
 
 We recommend using [Syntastic](https://github.com/scrooloose/syntastic) for
-displaying these errors.
+displaying these errors. Add this to your .vimrc to integrate it with merlin:
+
+    let g:syntastic_ocaml_checkers = ['merlin']
 
 Once you have it, syntastic should ask merlin for errors in your buffer every
 time you save your file. So little signs should appear on the border of your
