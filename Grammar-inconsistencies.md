@@ -26,7 +26,7 @@ Accepted by camlp4.
 
     # let _ : type = value;;
 
-Rejected by ocaml.
+Rejected by ocaml.  
 Accepted by camlp4.
 
     # let (_ : type) = value;;
