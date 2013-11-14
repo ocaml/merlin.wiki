@@ -21,3 +21,15 @@ Accepted by camlp4.
 
 Rejected by ocaml.  
 Accepted by camlp4.
+
+# type annotations on bindings
+
+    # let _ : type = value;;
+
+Rejected by ocaml.
+Accepted by camlp4.
+
+    # let (_ : type) = value;;
+    # let _id : type = value;;
+
+Accepted by both ocaml and camlp4.
