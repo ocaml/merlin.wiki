@@ -33,3 +33,10 @@ Accepted by camlp4.
     # let _id : type = value;;
 
 Accepted by both ocaml and camlp4.
+
+# infix operators
+
+    # let ( :=> ) = value;;
+
+Rejected by ocaml.  
+Accepted by camlp4.
