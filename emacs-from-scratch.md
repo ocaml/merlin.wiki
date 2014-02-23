@@ -74,7 +74,7 @@ if you are using the caml-mode.
 
 Merlin works by synchronizing your buffer with a toplevel, and querying the
 toplevel to get the type of expressions or to provide completion.
-Synchronization is done automatically when you save your before, and when you
+Synchronization is done automatically when you save your buffer, and when you
 call a command.
 
 When calling a command emacs and merlin will reconcile their view of the buffer
