@@ -1,14 +1,12 @@
 This page regroups all the information required to "configure" your projects,
 i.e. inform merlin about the structure of your projects.
 
-Basic configuration
-===================
+## Basic configuration
 
 N.B. this section is a reminder of information already present in the wiki page
 about [vim-from-scratch](vim) and [emacs-from-scratch](emacs).
 
-Source path
------------
+### Source path
 
 If the files of your project are spread among several directories, you will need
 to tell him where to find them, you can do that with the `S` directive in your
@@ -25,8 +23,7 @@ will add the `parsing` and `typing` directories to the source path of merlin.
 That will allow you to use the commands `merlin-switch-to-ml[i]` in emacs and
 `:ML[I]` in vim.
 
-Build path
-----------
+### Build path
 
 For merlin to be able to give you the type of identifiers or to offer completion
 from other file of your projets, it needs to know where to find the cmi files of
@@ -39,8 +36,7 @@ B _build/parsing
 B _build/typing
 ```
 
-Packages
---------
+### Packages
 
 To use a findlib package you only need to use the `PKG` directive followed by
 one or more package names.
@@ -50,8 +46,7 @@ For example:
 PKG lwt lwt.unix
 ```
 
-Syntax extensions
------------------
+### Syntax extensions
 
 As said in the other guides, Merlin has specifics support for syntax extensions,
 however not all are enabled by default. Those who aren't enabled are the one
@@ -69,8 +64,7 @@ You can use the directive `EXT` in your .merlin to selectively activate these
 extensions.
 For example : `EXT lwt`.
 
-The FLG directive
-=================
+## The FLG directive
 
 The FLG directive allow you to activate flags like you would when calling merlin
 directly from the command line; i.e. adding `FLG -rectypes` will cause merlin to
@@ -79,7 +73,6 @@ be launched with the `-rectypes` flag.
 You can get a full list of flags (and their meaning) by calling
 `ocamlmerlin -help`.
 
-The REC directive
-=================
+## The REC directive
 
 TODO.
