@@ -199,7 +199,7 @@ The `S` directive tells merlin where to find source files (for you use with the
 basically everything) and cmt (used for :Locate) files.
 
 There is a lot more to `.merlin` files than just `S` and `B`. Have a look at
-[the power guide to .merlin](dot-merlin-advanced) to know more.
+[the power guide to .merlin](project-configuration) to know more.
 
 ### Using libraries
 Or " *merlin complains about 'Unbound module Core'* "

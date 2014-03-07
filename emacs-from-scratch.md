@@ -227,7 +227,7 @@ tells it where to find cmi (used for basically everything) and cmt
 (used for `merlin-locate`) files.
 
 There is a lot more to `.merlin` files than just `S` and `B`. Have a look at
-[the power guide to .merlin](dot-merlin-advanced) to know more.
+[the power guide to .merlin](project-configuration) to know more.
 
 ### Using libraries
 Or " *merlin complains about 'Unbound module Core'* "
