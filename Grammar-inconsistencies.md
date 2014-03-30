@@ -40,3 +40,10 @@ Accepted by both ocaml and camlp4.
 
 Rejected by ocaml.  
 Accepted by camlp4.
+
+# precedence of 'if' in rhs of (^)
+
+    # "" ^ if true then (); "";;
+
+Rejected by ocaml.  
+Accepted by camlp4.
