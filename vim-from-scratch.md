@@ -4,7 +4,7 @@ This document is a work in progress, any feedback or addition is welcomed.
 
 To successfully use merlin from vim, you need to have an already configured
 vim setup. The bare vim installation from your system won't do (a bunch of stuff
-need to be activated: syntax, plugin, etc.).
+need to be activated: ```syntax on```, ```filetype plugin on```, etc.).
 
 If it's your first time with vim, you should probably document yourself
 somewhere else before reading the rest of this page.
