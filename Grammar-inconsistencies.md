@@ -47,3 +47,12 @@ Accepted by camlp4.
 
 Rejected by ocaml.  
 Accepted by camlp4.
+
+# not a seq_expr inside Module.(…) notation
+
+    # List.(1;2)
+
+Accepted by ocaml.
+Rejected by camlp4.
+
+Spotted by _obad_.
