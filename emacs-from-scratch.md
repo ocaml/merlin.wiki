@@ -104,12 +104,14 @@ The emacs mode provides two ways of completing expressions:
 - `completion-at-point`: the native completion engine of emacs
 - `auto-complete`: a fancier completion system, installed by default on emacs
   24, and available on marmalade.
+- `company-mode` (on branch `ocaml-402`): available on melpa, a more advanced completion system with more features.
 
 Completion using `completion-at-point` should work out of the box. To try it,
 for instance type `List.m` followed by `M-x completion-at-point` (bound to
 `M-tab` by default in emacs 24), it will display a completion buffer with the
 different candidates and their types.
 
+#### Auto-complete
 See:
 
 ![emacs completion at point](emacs-compl-at-point.png)
@@ -133,6 +135,16 @@ If you don't like auto-complete triggering completion after a few characters, yo
 
     (setq ac-start-auto nil)
 
+#### Company-mode
+To use the company mode plugins, you just have to issue:
+
+    (add-to-list 'company-backends 'merlin-company-backend)
+
+And then, enable company-mode on merlin-buffers:
+
+    (add-hook 'merlin-mode-hook 'company-mode)
+
+And then it should work out of the box. See the documentation of company mode for more information.
 ### Getting the types of expressions
 
 To get the type of ident under the cursor, call `merlin-type-enclosing` (bound
