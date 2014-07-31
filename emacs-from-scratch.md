@@ -133,7 +133,7 @@ Using auto-complete-mode you should see something looking like this:
 
 If you don't like auto-complete triggering completion after a few characters, you should consider setting:
 
-    (setq ac-start-auto nil)
+    (setq ac-auto-start nil)
 
 #### Company-mode
 To use the company mode plugins, you just have to issue:
