@@ -211,7 +211,7 @@ notify merlin at the end of each successful compilation cycle.
 They are called `omake-merlin` and `jenga-merlin` respectively.
 
 If you want to restart the merlin processus, issue `merlin-restart-process`
-(bound to `C-c r`).
+(bound to `C-c C-r`).
 
 ### Configuring your project
 
