@@ -134,7 +134,7 @@ example on my previous code:
 
 ![:GrowEnclosing](vim_grow.png)
 
-And you can do that several times (until there's nowhere letf to grow).
+And you can do that several times (until there's nowhere left to grow).
 
 The TypeOf command also works in visual mode:
 
