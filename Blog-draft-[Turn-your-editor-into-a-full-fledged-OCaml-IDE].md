@@ -67,8 +67,10 @@ The installation procedure for ocp-indent is described
 
     echo '(load-file "'"$(opam config var prefix)"'/share/typerex/ocp-indent/ocp-indent.el")' >>~/.emacs
 
-if you are using emacs.  For vim user however we discourage using the provided
-vim plugin, instead we advise using the alternative plugin:
+if you are using emacs.  
+
+**ocp-indent-vim**. For vim user however we discourage using the provided vim
+plugin, instead we advise using the alternative plugin:
 [ocp-indent-vim](https://github.com/def-lkb/ocp-indent-vim) as it provides
 interactive indentation "as you type", while the official mode only provide an
 indenting (callable) function, but no passive indentation.  This mode does
