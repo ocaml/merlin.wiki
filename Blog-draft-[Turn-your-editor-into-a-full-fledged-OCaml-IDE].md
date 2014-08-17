@@ -100,3 +100,8 @@ To your `.vimrc`:
 To maintain synchronization with the compiler, merlin needs some information
 about the structure of your project: build and source directories, package
 dependencies, syntax extensions. 
+You can see merlin's .merlin [here](https://github.com/the-lambda-church/merlin/blob/master/.merlin).
+
+You have to put it at the root directory of your project, and the .merlin will be loaded next time you open an OCaml file in the editor.
+
+To benefit of code navigation accross files you'll also need to generate "cmt" files. Pass the `-bin-annot` flag to the compiler. 
