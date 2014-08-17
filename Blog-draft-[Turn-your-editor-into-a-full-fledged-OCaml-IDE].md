@@ -1,0 +1,100 @@
+This post is short presentation of a couple of tools you can use with your
+editor to have a smoother experience while developping in OCaml.
+
+Right now, your favorite editor has to be *emacs* or *vim*. Using these tools
+from other editors is certainly doable, some porting efforts already exist for
+[Acme](https://github.com/raphael-proust/merlin-acme) and
+[Sublime Text 3](https://github.com/def-lkb/sublime-text-merlin).
+
+# Overview
+
+One of these tools, [ocp-indent](http://www.typerex.org/ocp-indent.html),
+handles the task of indenting your OCaml files.  It is an OCaml executable than
+can be used from the command line or directly from your editor.
+
+The other is [merlin](http://the-lambda-church.github.io/merlin/) and runs some
+"static analysis" on your file.  This translates into error reporting, source
+browsing, auto-completion and more.
+
+## Ocp-indent for indentation
+
+Most editors provides some kind of indentation "out of the box".
+However recently a good chunk of the OCaml community has moved to using
+ocp-indent for fine-tuned indentation:
+
+- it follows language evolution closely, nicely handling recent features,
+- it will indent the same even if your co-worker has a different editor,
+- it is more flexible, for instance by enabling project-specific style;
+
+Indeed the indentation behavior of ocp-indent can be configured through several
+options, directing how it will behave when encountering different constructions
+of the OCaml language.  These options can be set in a configuration file or
+direcly as parameters when invoked from the command line.  An example
+configuration file is available
+[here](https://github.com/OCamlPro/ocp-indent/blob/master/.ocp-indent).
+
+Finally, ocp-indent can also recognize some common syntax extensions of the
+OCaml ecosystem and will keep a meaningful indentation in presence of these,
+while your editor probably will not.
+
+## Merlin for analysis
+
+Merlin will enhance your experience editing OCaml code by providing interactive
+feedback about your code.
+
+Under the hood, it maintains a "code model" of the file you are editing.  For
+other files in your project, it will use the output produced by the compiler;
+rebuild regularly after edition to keep it synchronized.
+
+From this code model, it provides a lot of useful features: 
+
+- scope/context-aware completion, like IntelliSense;
+- querying the type of any expression in the file;
+- quick reporting of type and syntax errors, for short editing cycle;
+- jumping to definition;
+- list usages of identifiers in current buffer.
+
+# Quick start
+
+Assuming opam is already installed on your system, you just need to invoke
+
+    $ opam install ocp-indent merlin
+
+to install these two tools.
+
+The installation procedure for ocp-indent is described
+[here](http://www.typerex.org/ocp-indent.html), and it can be simple as
+
+    echo '(load-file "'"$(opam config var prefix)"'/share/typerex/ocp-indent/ocp-indent.el")' >>~/.emacs
+
+if you are using emacs.  For vim user however we discourage using the provided
+vim plugin, instead we advise using the alternative plugin:
+[ocp-indent-vim](https://github.com/def-lkb/ocp-indent-vim) as it provides
+interactive indentation "as you type", while the official mode only provide an
+indenting (callable) function, but no passive indentation.  This mode does
+require vim to be compiled with python support, while the official one doesn't.
+
+A comprehensive guide to the installation procedure for merlin is available on
+[the dedicated wiki](https://github.com/the-lambda-church/merlin/wiki).  Once
+again if you just want to get started right away you can add this:
+
+To your `.emacs`:
+
+```lisp
+    (setq opam-share (substring (shell-command-to-string "opam config var share 2> /dev/null") 0 -1))
+    (add-to-list 'load-path (concat opam-share "/emacs/site-lisp"))
+    (require 'merlin)
+```
+
+To your `.vimrc`:
+
+```viml
+    let g:opamshare = substitute(system('opam config var share'),'\n$','','''')
+    execute "set rtp+=" . g:opamshare . "/merlin/vim"
+```
+
+## Integrating with your project
+
+To maintain synchronization with the compiler, merlin needs some information
+about the structure of your project: build and source directories, package
+dependencies, syntax extensions. 
