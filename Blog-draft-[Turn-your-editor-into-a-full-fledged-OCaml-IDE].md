@@ -62,37 +62,48 @@ Assuming opam is already installed on your system, you just need to invoke
 
 to install these two tools.
 
-The installation procedure for ocp-indent is described
-[here](http://www.typerex.org/ocp-indent.html), and it can be simple as
+**Emacs.** You will have to add `opam/share` to `'load-path` and load plugin specific file.  This can be done
+by adding the following lines to your `.emacs`:
 
-    echo '(load-file "'"$(opam config var prefix)"'/share/typerex/ocp-indent/ocp-indent.el")' >>~/.emacs
+```lisp
+(setq opam-share (substring (shell-command-to-string "opam config var share 2> /dev/null") 0 -1))
+(add-to-list 'load-path (concat opam-share "/emacs/site-lisp"))
 
-if you are using emacs.  
+(require 'ocp-indent)
+(require 'merlin)
+```
 
-**ocp-indent-vim**. For vim user however we discourage using the provided vim
-plugin, instead we advise using the alternative plugin:
-[ocp-indent-vim](https://github.com/def-lkb/ocp-indent-vim) as it provides
-interactive indentation "as you type", while the official mode only provide an
-indenting (callable) function, but no passive indentation.  This mode does
-require vim to be compiled with python support, while the official one doesn't.
+**Vim & ocp-indent.**  We discourage vim users from sticking to the provided
+vim plugin, instead we advise using the alternative
+[ocp-indent-vim](https://github.com/def-lkb/ocp-indent-vim) plugin as it
+provides interactive indentation "as you type", while the official mode only
+provide an indenting (callable) function, but no passive indentation.
+
+This mode does require vim to be compiled with python support, while the
+official one doesn't.
+
+Installing is as simple as cloning
+[ocp-indent-vim](https://github.com/def-lkb/ocp-indent-vim) and adding the
+directory to your runtime-path. For instance:
+
+```viml
+set rtp+=~/my-clone-of/ocp-indent-vim
+```
 
 A comprehensive guide to the installation procedure for merlin is available on
 [the dedicated wiki](https://github.com/the-lambda-church/merlin/wiki).  Once
-again if you just want to get started right away you can add this:
+again if you just want to get started, the following lines are enough.
 
-To your `.emacs`:
+**Vim & merlin.**  Loading merlin in vim boils down to adding plugin directory
+in the runtime-path. However as merlin depends on your current opam switch, a
+more flexible way is to find the current switch and use it as base directory.
 
-```lisp
-    (setq opam-share (substring (shell-command-to-string "opam config var share 2> /dev/null") 0 -1))
-    (add-to-list 'load-path (concat opam-share "/emacs/site-lisp"))
-    (require 'merlin)
-```
-
-To your `.vimrc`:
+This code does exactly that: find opam specific share directory, then add
+merlin plugin directory. Add it to your `.vimrc`:
 
 ```viml
-    let g:opamshare = substitute(system('opam config var share'),'\n$','','''')
-    execute "set rtp+=" . g:opamshare . "/merlin/vim"
+let g:opamshare = substitute(system('opam config var share'),'\n$','','''')
+execute "set rtp+=" . g:opamshare . "/merlin/vim"
 ```
 
 ## Integrating with your project
