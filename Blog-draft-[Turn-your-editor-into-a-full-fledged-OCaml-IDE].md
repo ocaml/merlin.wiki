@@ -62,7 +62,8 @@ Assuming opam is already installed on your system, you just need to invoke
 
 to install these two tools.
 
-**Emacs.** You will have to add `opam/share` to `'load-path` and load plugin specific file.  This can be done
+**Emacs.** You will have to add `opam/share` to `'load-path` and load plugin
+specific file.  This can be done
 by adding the following lines to your `.emacs`:
 
 ```lisp
@@ -73,32 +74,38 @@ by adding the following lines to your `.emacs`:
 (require 'merlin)
 ```
 
-**Vim & ocp-indent.**  We discourage vim users from sticking to the provided
-vim plugin, instead we advise using the alternative
-[ocp-indent-vim](https://github.com/def-lkb/ocp-indent-vim) plugin as it
-provides interactive indentation "as you type", while the official mode only
-provide an indenting (callable) function, but no passive indentation.
+For more information about merlin setup, you can look at
+[the dedicated wiki](https://github.com/the-lambda-church/merlin/wiki).
+
+**Vim & ocp-indent.**  We recommend using the
+[ocp-indent-vim](https://github.com/def-lkb/ocp-indent-vim) plugin instead of
+the default one. It provides interactive indentation "as you type", while the
+official mode only provide an indenting function to call manually but
+no passive indentation.
 
 This mode does require vim to be compiled with python support, while the
 official one doesn't.
 
 Installing is as simple as cloning
 [ocp-indent-vim](https://github.com/def-lkb/ocp-indent-vim) and adding the
-directory to your runtime-path. For instance:
+directory to your runtime-path.
+
+Assuming your clone is in `~/my-clone-of/ocp-indent-vim`, add this to `.vimrc`:
 
 ```viml
 set rtp+=~/my-clone-of/ocp-indent-vim
 ```
 
-A comprehensive guide to the installation procedure for merlin is available on
-[the dedicated wiki](https://github.com/the-lambda-church/merlin/wiki).  Once
-again if you just want to get started, the following lines are enough.
+**Vim & merlin.**  A comprehensive guide to the installation procedure for
+merlin is available on [the dedicated
+wiki](https://github.com/the-lambda-church/merlin/wiki).  Once again if you
+just want to get started, the following lines are enough.
 
-**Vim & merlin.**  Loading merlin in vim boils down to adding plugin directory
-in the runtime-path. However as merlin depends on your current opam switch, a
-more flexible way is to find the current switch and use it as base directory.
+Loading merlin in vim boils down to adding plugin directory in the
+runtime-path. However as merlin depends on your current opam switch, a more
+flexible way is to find the current switch and use it as base directory.
 
-This code does exactly that: find opam specific share directory, then add
+This code does exactly that: find current opam share directory, then add
 merlin plugin directory. Add it to your `.vimrc`:
 
 ```viml
