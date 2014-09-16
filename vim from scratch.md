@@ -35,7 +35,8 @@ Just run (should work on 4.00.1 and 4.01.0):
 And add the following to your .vimrc:
 
     let g:opamshare = substitute(system('opam config var share'),'\n$','','''')
-    execute "set rtp+=" . g:opamshare . "/merlin/vim"
+    execute "set rtp+=" . g:opamshare . "/ocamlmerlin/vim"
+    execute "set rtp+=" . g:opamshare . "/ocamlmerlin/vimbufsync"
 
 That not only adds merlin to your runtime path, but will always pick the version
 corresponding to your opam switch without you needing to modify your config
@@ -43,7 +44,7 @@ corresponding to your opam switch without you needing to modify your config
 
 Note that you need to run :
 
-    :execute "helptags " . substitute(system('opam config var share'),'\n$','','''') .  "/merlin/vim/doc"
+    :execute "helptags " . substitute(system('opam config var share'),'\n$','','''') .  "/ocamlmerlin/vim/doc"
 
 manually to update the documentation.
 
