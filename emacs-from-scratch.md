@@ -99,12 +99,12 @@ command `merlin-to-point`, then only errors before the cursor will show up.
 
 ### Completion
 
-The emacs mode provides two ways of completing expressions:
+The emacs mode provides three ways to complete expressions:
 
 - `completion-at-point`: the native completion engine of emacs
 - `auto-complete`: a fancier completion system, installed by default on emacs
   24, and available on marmalade.
-- `company-mode` (on branch `ocaml-402`): available on melpa, a more advanced completion system with more features.
+- `company-mode`: available on melpa, an alternative completion system (with a saner default configuration).
 
 Completion using `completion-at-point` should work out of the box. To try it,
 for instance type `List.m` followed by `M-x completion-at-point` (bound to
@@ -120,7 +120,7 @@ See:
 By default, if auto-complete is installed, merlin will only register a source
 named `merlin-ac-source` and do nothing about it. If you issue:
 
-    (setq merlin-use-auto-complete-mode t)
+    (setq merlin-use-auto-complete-mode 'easy)
     
 it will enable auto-complete in merlin buffers and add the merlin source to the
 default sources. You can now use auto-complete as you usually do.  
@@ -131,20 +131,18 @@ Using auto-complete-mode you should see something looking like this:
 
 ![emacs auto complete mode](emacs-ac.png)
 
-If you don't like auto-complete triggering completion after a few characters, you should consider setting:
-
-    (setq ac-auto-start nil)
-
 #### Company-mode
 To use the company mode plugins, you just have to issue:
 
+    ; Make company aware of merlin
     (add-to-list 'company-backends 'merlin-company-backend)
-
-And then, enable company-mode on merlin-buffers:
-
+    ; Enable company on merlin managed buffers
     (add-hook 'merlin-mode-hook 'company-mode)
+    ; Or enable it globally:
+    ; (add-hook 'after-init-hook 'global-company-mode)
 
 And then it should work out of the box. See the documentation of company mode for more information.
+
 ### Getting the types of expressions
 
 To get the type of ident under the cursor, call `merlin-type-enclosing` (bound
