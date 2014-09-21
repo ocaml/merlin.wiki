@@ -44,7 +44,7 @@ corresponding to your opam switch without you needing to modify your config
 
 Note that you need to run :
 
-    :execute "helptags " . substitute(system('opam config var share'),'\n$','','''') .  "/ocamlmerlin/vim/doc"
+    :execute "helptags " . substitute(system('opam config var share'),'\n$','','''') .  "/merlin/vim/doc"
 
 manually to update the documentation.
 
