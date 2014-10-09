@@ -10,3 +10,5 @@ To use merlin-locate to go to the source of things installed with opam, you firs
 Now if you do `find ~/.opam -name '*.cmt'` you should see a bunch of .cmt files, for any package you want  "locate" to go to, you'll need to put it into your .merlin using both S and B. If you want everything in your .merlin, you can do e.g.
 
     find ~/.opam -name '*.cmt' -print0|xargs -0 -I{} dirname '{}'|sort -u|sed 's/.*/S &\nB &/' >> .merlin
+
+Now you should be able to use merlin-locate on symbols like `Hashtbl.enum` and go straight to the definition.
