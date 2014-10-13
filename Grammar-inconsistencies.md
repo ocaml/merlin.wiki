@@ -52,7 +52,7 @@ Accepted by camlp4.
 
     # List.(1;2)
 
-Accepted by ocaml.
+Accepted by ocaml.  
 Rejected by camlp4.
 
 Spotted by _obad_.
@@ -61,5 +61,5 @@ Spotted by _obad_.
 
     # 4; + 5;;
 
-Accepted by camlp4 (evaluates to 9!).
+Accepted by camlp4 (evaluates to 9).  
 Rejected by ocaml.
