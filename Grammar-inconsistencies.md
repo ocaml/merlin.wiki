@@ -56,3 +56,10 @@ Accepted by ocaml.
 Rejected by camlp4.
 
 Spotted by _obad_.
+
+# ";" and infix operators
+
+    # 4; + 5;;
+
+Accepted by camlp4 (evaluates to 9!).
+Rejected by ocaml.
