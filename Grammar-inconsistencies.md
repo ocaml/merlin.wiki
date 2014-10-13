@@ -59,7 +59,35 @@ Spotted by _obad_.
 
 # ";" and infix operators
 
-    # 4; + 5;;
+    # let (>>>) = (+);; 4; >>> 5;;
 
 Accepted by camlp4 (evaluates to 9).  
 Rejected by ocaml.
+
+But if we use (+) directly…
+
+    # 4; + 5;;
+    Warning 10: this expression should have type unit.
+    - : int = 5
+    # ignore 4; + 5;;
+    - : int = 5
+    # #camlp4o;;
+    # 4; + 5;;
+    … … (* just wait *)
+    ^C
+    # ignore 4; + 5;;
+    … … (* just wait *)
+    ^C
+
+And with utop! ![A challenger appears](http://31.media.tumblr.com/46fa350ca4f440a94d18b194e8490a84/tumblr_msjybcvjxc1s6sqnxo1_r1_500.gif)
+
+    utop # 4; + 5;;
+    - : int = 9
+    utop # ignore 4; + 5;;
+           ^^^^^^^^
+    Error: This expression has type unit but an expression was expected of type int
+    utop # 4; + 5; + 6;;
+    … … (* just wait *)
+    ^C
+
+WTF
