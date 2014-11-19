@@ -87,7 +87,7 @@ If your buffer contains error the erroneous chunks of the buffer will indeed be
 highlighted and emacs will display markers in the margin (`!` for errors, `?`
 for warnings').
 
-You can jump to errors using the `merlin-next-error` command (`C-c C-x` by
+You can jump to errors using the `merlin-error-next` command (`C-c C-x` by
 default).
 
 Note the you can tell merlin not to report warnings using:
