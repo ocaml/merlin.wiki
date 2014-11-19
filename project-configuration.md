@@ -23,6 +23,12 @@ will add the `parsing` and `typing` directories to the source path of merlin.
 That will allow you to use the commands `merlin-switch-to-ml[i]` in emacs and
 `:ML[I]` in vim.
 
+#### Globbing in path
+
+Usage of [glob](http://en.wikipedia.org/wiki/Glob_(programming)) expressions is allowed in paths. You can for instance type `S src/*` to add immediate subdirectories.
+
+`S src/**` is also supported and will recursively add all subdirectories.
+
 ### Build path
 
 For merlin to be able to give you the type of identifiers or to offer completion
@@ -35,6 +41,8 @@ For example:
 B _build/parsing
 B _build/typing
 ```
+
+Globbing is also supported, for instance `B _build/*`.
 
 ### Packages
 
