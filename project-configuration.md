@@ -107,7 +107,7 @@ Files in:
 
 The `PRJ name` directive was once added to enable edition of different projects at the same time in merlin.
 Some state had to be isolated when editing different and potentially conflicting files in one instance of merlin.
-The `PRJ` directive takes as argument a key indexing global states.
+The `PRJ` directive takes as argument a key indexing global state.
 
 When editing ml files configured by different `.merlin` files with the same `PRJ` key, they would all be loaded in the same namespace.
 `PRJ` directive is now deprecated. Instead, the path of the `.merlin` is used as key.
