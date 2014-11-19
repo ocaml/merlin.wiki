@@ -83,4 +83,22 @@ You can get a full list of flags (and their meaning) by calling
 
 ## The REC directive
 
-TODO.
+The `REC` directive will continue search of `.merlin` file in parent directories.
+This is useful to map project configuration to the directory structure of a project.
+
+For instance considering this hierarchy:
+```
+./.merlin            # no REC
+./lib/.merlin        # with REC
+./lib/first/.merlin  # with REC
+./lib/second/.merlin # with REC
+./src/.merlin        # with REC
+```
+
+Where `./lib/.merlin`, `./lib/first/.merlin`, `./lib/second/.merlin` and `./src/.merlin` contain a `REC` directive (on its own line).
+
+Files in:
+- `./` will be edited with only `./.merlin` configuration active,
+- `./src` will be edited with both `./.merlin` and `./src/.merlin` active,
+- `./lib/first` will be edited with `./.merlin`, `./lib/.merlin` and `./lib/first/.merlin` active,
+- …
