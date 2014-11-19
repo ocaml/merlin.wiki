@@ -111,11 +111,11 @@ for instance type `List.m` followed by `M-x completion-at-point` (bound to
 `M-tab` by default in emacs 24), it will display a completion buffer with the
 different candidates and their types.
 
-#### Auto-complete
-See:
+`completion-at-point` at work:
 
 ![emacs completion at point](emacs-compl-at-point.png)
 
+#### Auto-complete
 
 By default, if auto-complete is installed, merlin will only register a source
 named `merlin-ac-source` and do nothing about it. If you issue:
