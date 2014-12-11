@@ -10,7 +10,7 @@ To use merlin-locate to go to the source of things installed with opam, you firs
 Now if you do `find ~/.opam -name '*.cmt'` you should see a bunch of .cmt files, for any package you want  "locate" to go to, you'll need to put it into your .merlin using both S and B (as well as the PKG line of course). So for pcre, your .merlin might need something like this (replacing with the correct version numbers and username):
 
     PKG pcre
-    S /home/me/.opam/4.02.1/build/pcre-ocaml.7.1.2/_build
+    S /home/me/.opam/4.02.1/build/pcre-ocaml.7.1.2/_build # This should not be necessary as of merlin 2.
     CMT /home/me/.opam/4.02.1/build/pcre-ocaml.7.1.2/_build
 
 
