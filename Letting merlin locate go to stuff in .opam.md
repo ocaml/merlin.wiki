@@ -11,7 +11,7 @@ Now if you do `find ~/.opam -name '*.cmt'` you should see a bunch of .cmt files,
 
     PKG pcre
     S /home/me/.opam/4.02.1/build/pcre-ocaml.7.1.2/_build
-    B /home/me/.opam/4.02.1/build/pcre-ocaml.7.1.2/_build
+    CMT /home/me/.opam/4.02.1/build/pcre-ocaml.7.1.2/_build
 
 
 If you want all your sources to be available in your .merlin, https://gist.github.com/unhammer/c1ac7320141f09ac38e0 will auto-create a .merlin for you – with this you should be able to use merlin-locate on symbols like `Pcre.replace` and go straight to the definition.
