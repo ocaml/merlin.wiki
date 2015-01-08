@@ -4,7 +4,7 @@ i.e. inform merlin about the structure of your projects.
 ## Basic configuration
 
 N.B. this section is a reminder of information already present in the wiki page
-about [vim-from-scratch](vim) and [emacs-from-scratch](emacs).
+about [vim-from-scratch](vim-from-scratch) and [emacs-from-scratch](emacs-from-scratch).
 
 ### Source path
 
