@@ -132,7 +132,7 @@ Using auto-complete-mode you should see something looking like this:
 ![emacs auto complete mode](emacs-ac.png)
 
 #### Company-mode
-To use the company mode plugins, you just have to issue:
+To use the [company mode](http://company-mode.github.io/) plugins, you just have to issue:
 
     ; Make company aware of merlin
     (add-to-list 'company-backends 'merlin-company-backend)
