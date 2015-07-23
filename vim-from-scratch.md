@@ -75,7 +75,7 @@ protocol), which probably won't be the case if you fetch the plugin from github.
 
 ## Discovering the shiny features
 
-Follows a non-ordered list of the features merlin provides, and an explaination
+Follows a non-ordered list of the features merlin provides, and an explanation
 on how to access them from vim.
 
 ### Error reporting
@@ -83,8 +83,10 @@ on how to access them from vim.
 Merlin knows about the syntax and type errors of your code. And it can tell vim
 about it.
 
-We recommend using [Syntastic](https://github.com/scrooloose/syntastic) for
-displaying these errors. Add this to your .vimrc to integrate it with merlin:
+You can get this list in manually by running `:MerlinErrorCheck` commad.
+
+Otherwise, we recommend using [Syntastic](https://github.com/scrooloose/syntastic)
+for displaying these errors. Add this to your .vimrc to integrate it with merlin:
 
     let g:syntastic_ocaml_checkers = ['merlin']
 
@@ -110,19 +112,19 @@ should all work with merlin; at the cost of a small configuration.
 
 More information about such plugins is available in the documentation shipped
 with merlin's vim plugin (so: `:h merlin.txt` or directly from
-[github](https://github.com/def-lkb/merlin/blob/master/vim/merlin/doc/merlin.txt)).
+[github](https://github.com/the-lambda-church/merlin/blob/master/vim/merlin/doc/merlin.txt)).
 
 ### Extracting type informations
 
 While coding, you can query Merlin for the type of expressions. You just need
-to place your cursor on the expression you want type, and call `:TypeOf` (which
-is bound by default en `<Localleader>t`, see `:h localleader`) and vim should
-then display the type in the command line, and highlight the considered
+to place your cursor on the expression you want type, and call `:MerlinTypeOf`
+(which is bound by default en `<Localleader>t`, see `:h localleader`) and vim
+should then display the type in the command line, and highlight the considered
 expression.
 
 For example:
 
-![:TypeOf](vim_type_of.png)
+![:MerlinTypeOf](vim_type_of.png)
 
 Notice here that the cursor is on `map`, if it were on `Option` then the
 signature of the `Option` module would have been printed.
@@ -130,7 +132,7 @@ signature of the `Option` module would have been printed.
 Note also that you can *grow* (or shrink!) the expression you want to type, for
 example on my previous code:
 
-![:GrowEnclosing](vim_grow.png)
+![:MerlinGrowEnclosing](vim_grow.png)
 
 And you can do that several times (until there's nowhere left to grow).
 
@@ -138,7 +140,7 @@ The TypeOf command also works in visual mode:
 
 ![visual selection](vim_visual.png)
 
-![visual :TypeOf](vim_visual_type.png)
+![visual :MerlinTypeOf](vim_visual_type.png)
 
 And accepts arguments! So `:TypeOf 23 + 42` would have given the same result as
 on the last screenshot.
@@ -159,7 +161,7 @@ the identifier you gave him, several things might explain that:
    and:
    - either that file is not in the load path of merlin (you need to
      setup a .merlin!)
-   - or you didn't compile with -bin-annot.
+   - or you didn't compile with `-bin-annot`.
 2. you are asking him for the definition of something local to your file but the
    place where that thing is defined doesn't parse or doesn't typecheck, and the
    identifier is not present in the environment
@@ -216,34 +218,17 @@ For example :
 
     PKG core lwt
 
-
 ### Using syntax extensions
 Or " *merlin complains about 'Unbound value lwt'* "
 
 Merlin has specifics support for syntax extensions, however not all are enabled
-by default. Those who aren't enabled are the one introducing new keywords, lwt
+by default. Those which aren't enabled are the one introducing new keywords, lwt
 for example.
 
 Again you can choose to enable/disable these on a per-session basis with
-`:ExtEnable` and `:ExtDisable` again followed by a name (completion is once more
-provided).  
+`:MerlinExtEnable` and `:MerlinExtDisable` again followed by a name (completion
+is once more provided).  
 Or you can set them in your .merlin with the `EXT` directive.
-
-To force merlin to refresh it's internal buffer afterwards just use `:e %`.
-
-### Resynchronizing merlin with your project
-Or " *I've changed the interface of a module of my project, why doesn't merlin
-pick it up?* "
-
-If you have changed the interface of an other module of your project, and want
-merlin to know about it, you need to call `:Reload` after having recompiled your
-project (the cmi needs to be updated!).
-Note that this is done automatically if you call you compile through the `:make`
-vim command.
-
-For people using OMake or jenga's polling, wrapper scripts are provided to
-notify merlin at the end of each successful compilation cycle.
-They are called `omake-merlin` and `jenga-merlin` respectively.
 
 ## Troubleshooting
 
