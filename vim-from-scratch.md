@@ -59,10 +59,9 @@ Once you have cloned you must run the following commands:
     make install
 
 The configure step will have printed you where the vim mode is installed. If it
-is in `/some/path/merlin/vim/` then you need to add:
+is in `/some/path/merlin/vim` then you need to add:
 
     set rtp+=/some/path/merlin/vim
-    set rtp+=/some/path/merlin/vimbufsync
 
 To your .vimrc.  
 You can the generate the documentation using:
