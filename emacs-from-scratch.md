@@ -31,7 +31,7 @@ Installing merlin manually
 
 To compile and install merlin, the process is standard:
 
-    git clone https://github.com/def-lkb/merlin.git
+    git clone https://github.com/the-lambda-church/merlin.git
     cd merlin
     ./configure --prefix /usr/local
     make
@@ -55,7 +55,7 @@ issuing `M-x merlin-version`.
 Discovering the emacs mode
 --------------------------
 
-To enable the mode, issue (in a ML buffer, merlin works only on implementations):
+To enable the mode, issue:
 
     M-x merlin-mode
     
@@ -72,17 +72,15 @@ if you are using the caml-mode.
 
 ### Synchronization and error reporting
 
-Merlin works by synchronizing your buffer with a toplevel, and querying the
-toplevel to get the type of expressions or to provide completion.
+Merlin works by running its own typechecker on your buffer.
 Synchronization is done automatically when you save your buffer, and when you
 call a command.
 
-When calling a command emacs and merlin will reconcile their view of the buffer
-up to your cursor position, that way merlin will use the environment active at
-that position to compute the answer to your query.
+When calling a command, emacs and merlin reconcile their view of the buffer
+so that merlin always have fresh information to answer your query.
 
 Upon saving emacs will ask merlin about all the errors (of syntax or type) in
-your buffer, and display them to you.
+your buffer and report them.
 If your buffer contains error the erroneous chunks of the buffer will indeed be
 highlighted and emacs will display markers in the margin (`!` for errors, `?`
 for warnings').
@@ -94,8 +92,6 @@ Note the you can tell merlin not to report warnings using:
 
     (setq merlin-report-warnings nil)
 
-One last point, you can force merlin to synchronize up to the point by using the
-command `merlin-to-point`, then only errors before the cursor will show up.
 
 ### Completion
 
@@ -106,10 +102,10 @@ The emacs mode provides three ways to complete expressions:
   24, and available on marmalade.
 - `company-mode`: available on melpa, an alternative completion system (with a saner default configuration).
 
-Completion using `completion-at-point` should work out of the box. To try it,
-for instance type `List.m` followed by `M-x completion-at-point` (bound to
-`M-tab` by default in emacs 24), it will display a completion buffer with the
-different candidates and their types.
+Completion using `completion-at-point` should work out of the box. To try it, 
+type `List.m` followed by `M-x completion-at-point` (bound to `M-tab` by
+default in emacs 24), it will display a completion buffer with the different
+candidates and their types.
 
 `completion-at-point` at work:
 
@@ -165,7 +161,7 @@ cursor position.
 
 ### Source browsing
 
-First you can navigate between phrases of your buffer using `merlin-phrase-next`
+You can navigate between phrases of your buffer using `merlin-phrase-next`
 (`C-c C-n`) and `merlin-phrase-prev` (`C-c C-p`).
 
 Merlin also provide a way to switch between files of your project using the
@@ -175,15 +171,14 @@ for a (toplevel) module name, and will then open the associated ml[i] file.
 And last but not least : the command `merlin-locate` (bound to `C-c C-l` by
 default) when called on an identifier will try to bring you to the place were
 it is introduced (i.e.  defined or bound).  
-You can also use that facility from auto-complete completion menu, issuing `C-c
-C-l` when that menu is open will call the locate command on the highlighted
-suggestion.
+You can also use that facility from auto-complete completion menu; issuing
+`C-c C-l` when that menu is open will call the locate command on the
+highlighted suggestion.
 
 Note that it might happen that merlin fails to find the definition location of
-the identifier you gave him, several things might explain that:
+the identifier you gave him. Several things might explain that:
 
-1. you are asking him for the definition of something defined in an other file
-   and:
+1. you are asking for the definition of something defined in an other file and:
    - either that file is not in the load path of merlin (you need to
      setup a .merlin!)
    - or you didn't compile with -bin-annot.
@@ -193,23 +188,8 @@ the identifier you gave him, several things might explain that:
 
 If it doesn't work, but none of the above explains why, open an issue!
 
-Getting further
----------------
-
-### Resynchronizing merlin with your project
-Or " *I've changed the interface of a module of my project, why doesn't merlin
-pick it up?* "
-
-If you have changed the interface of an other module of your project, and want
-merlin to know about it, you need to refresh its `.cmi` cache using
-`merlin-refresh` (bound to `C-c C-u` by default).
-
-For people using OMake or jenga's polling, wrapper scripts are provided to
-notify merlin at the end of each successful compilation cycle.
-They are called `omake-merlin` and `jenga-merlin` respectively.
-
-If you want to restart the merlin processus, issue `merlin-restart-process`
-(bound to `C-c C-r`).
+Going further
+-------------
 
 ### Configuring your project
 
@@ -220,7 +200,7 @@ its load path. As your projects grow however, your files will often be spread
 among several (sub)directories, at this point you will need to inform merlin
 about the structure of your project.
 
-To do that, you need to create a `.merlin` file at the root of your project.
+To do that you need to create a `.merlin` file at the root of your project.
 A `.merlin` file will look something like :
 
     # structure of my awesome project
@@ -265,10 +245,13 @@ Merlin has specifics support for syntax extensions, however not all are enabled
 by default. Those who aren't enabled are the one introducing new keywords, lwt
 for example.
 
-You can activate these by using the `EXT` directive in the .merlin of your
-project.
+You can activate these by using the `M-X merlin-extension-enable`, or putting an
+`EXT` directive in the .merlin of your project.
 
 Troubleshooting
 ---------------
+
+It happens that merlin and emacs get desynchronized.  In this case,
+you can always issue `merlin-restart-process` to start from a fresh state.
 
 TODO.
