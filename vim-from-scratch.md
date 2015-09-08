@@ -142,15 +142,15 @@ The TypeOf command also works in visual mode:
 
 ![visual :MerlinTypeOf](vim_visual_type.png)
 
-And accepts arguments! So `:TypeOf 23 + 42` would have given the same result as
+And accepts arguments! So `:MerlinTypeOf 23 + 42` would have given the same result as
 on the last screenshot.
 
 ### Source browsing
 
 There are mainly two ways Merlin can help you browse the source of you project.
 One, which one can find in nearly every IDE on the planet, is a *jump to
-definition* facility, accessible through the `:Locate` command.
-That command is to be used in the same way as `:TypeOf`: either you give it an
+definition* facility, accessible through the `:MerlinLocate` command.
+That command is to be used in the same way as `:MerlinTypeOf`: either you give it an
 argument (an arbitatry identifier, but no expressions, for obvious reasons) or
 you place it on a word of your buffer and call it without arguments.
 
@@ -196,7 +196,7 @@ A `.merlin` file will look something like :
 
 The `S` directive tells merlin where to find source files (for you use with the
 `:ML` and `:MLI` commands) and the `B` tells it where to find cmi (used for
-basically everything) and cmt (used for :Locate) files.
+basically everything) and cmt (used for :MerlinLocate) files.
 
 There is a lot more to `.merlin` files than just `S` and `B`. Have a look at
 [the power guide to .merlin](project-configuration) to know more.
