@@ -240,6 +240,11 @@ it's not make sure that the merlin plugin is loaded. You can use `:scriptnames`
 to have a list of the loaded script files.  
 If it's not, then check that it indeed is in vim's path (`:set rtp?`)
 
+Check that vim is compiled with python support (`vim --version` should have `+python`).
+
+Check that filetype plugins are loaded: `:filetype` should have `plugin:ON` in its output.
+If they aren't, add `filetype plugin on` to your `.vimrc`.
+
 That should be enough to ensure that merlin is indeed running (or to identify
 the problem, if it wasn't).
 
