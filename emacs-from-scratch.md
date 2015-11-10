@@ -116,7 +116,7 @@ candidates and their types.
 By default, if auto-complete is installed, merlin will only register a source
 named `merlin-ac-source` and do nothing about it. If you issue:
 
-    (setq merlin-use-auto-complete-mode 'easy)
+    (setq merlin-ac-setup 'easy)
     
 it will enable auto-complete in merlin buffers and add the merlin source to the
 default sources. You can now use auto-complete as you usually do.  
@@ -126,6 +126,8 @@ that calls explicitly auto-complete.
 Using auto-complete-mode you should see something looking like this:
 
 ![emacs auto complete mode](emacs-ac.png)
+
+If you want autocomplete to suggest completions without prompting, simply replace `'easy` with `t` in the above `setq`.
 
 #### Company-mode
 To use the [company mode](http://company-mode.github.io/) plugins, you just have to issue:
