@@ -133,7 +133,8 @@ If you want autocomplete to suggest completions without prompting, simply replac
 To use the [company mode](http://company-mode.github.io/) plugins, you just have to issue:
 
     ; Make company aware of merlin
-    (add-to-list 'company-backends 'merlin-company-backend)
+    (with-eval-after-load 'company
+     (add-to-list 'company-backends 'merlin-company-backend))
     ; Enable company on merlin managed buffers
     (add-hook 'merlin-mode-hook 'company-mode)
     ; Or enable it globally:
