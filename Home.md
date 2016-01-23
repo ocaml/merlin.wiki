@@ -12,6 +12,7 @@ the following pages for information on how to setup merlin in these editors :
 - [Merlin in vim](wiki/vim-from-scratch)
 - [Merlin in emacs](wiki/emacs-from-scratch)
 - [Merlin in acme](wiki/acme-from-scratch)
+- [Merlin in atom](wiki/atom-from-scratch)
 
 
 And you can find more "advanced" information about per project configuration
