@@ -129,8 +129,7 @@ For example:
 Notice here that the cursor is on `map`, if it were on `Option` then the
 signature of the `Option` module would have been printed.
 
-Note also that you can *grow* (or shrink!) the expression you want to type, for
-example on my previous code:
+Note also that you can *grow* (or shrink!) the expression you want to type using `:MerlinGrowEnclosing` (`<Localleader>n`) or `:MerlinShrinkEnclosing` (`<Localleader>p`), for example on my previous code:
 
 ![:MerlinGrowEnclosing](vim_grow.png)
 
