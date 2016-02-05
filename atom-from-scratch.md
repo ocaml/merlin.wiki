@@ -4,18 +4,21 @@
 
 ### Installing Atom
 
-Download and install the `atom*.deb` file. from [atom.io](http://atom.io) first.
+Download and install the `atom*.deb` file (or whatever OS you use). from [atom.io](http://atom.io) first.
 
-Install the `nuclide-ocaml` package to get `ocamlmerlin` integration.
-You do not need the full [Nuclide](http://nuclide.io/) setup (comprising of multiple packages wrapper by `nuclide-install`), which is not particularly useful for OCaml.
+Install the `nuclide` package to get `ocamlmerlin` integration.
 For the installation process, you can use the GUI (settings (`Ctrl+,`) -> install) or the local CLI package manager: 
 
-    apm install nuclide-ocaml language-ocaml
+    apm install nuclide
 
-Other useful packages recommended: `minimap, minimap-bookmarks, minimap-selection, minimap-cursorline, hyperclick, language-ocaml, vim-mode, ex-mode, build, build-make`
+Currently Nuclide is going through a package reorganization phase, so its setting page is a bit messy. For your OCaml purpose, feel free to disable everything except `Enable the "nuclide-ocaml" feature` toward the bottom. You might also need to manually specify the `ocamlmerlin` path near the middle: `nuclide-ocaml: Path to Merlin Executable`.
+
+Other useful packages recommended: `language-ocaml (highly recommended), minimal, minimal-bookmarks, minimal-selection, minimap-cursorline, hyperclick (comes with Nuclide), vim-mode (or the alternative vim-mode-plus), ex-mode, build, build-make`
 
 ### Benefit
 
-The `nuclide-ocaml` package requires `ocamlmerlin` executable presence on the execution path, and gives auto-completion.
+The Nuclide Merlin integration is still under active development. Currently, it provides autocompletion.
 
-Now when you type e.g. "`List.m`" it will show a dynamic dropdown with appropriate `Pervasives` functions along with their types, below the list of snippets given by the language-ocaml package.
+Now when you type e.g. "`List.m`" it will show a dynamic dropdown with appropriate `Pervasives` functions along with their types, below the list of snippets given by the language-ocaml package, if you've installed it.
+
+For more advanced Merlin settings, such as seeing the other modules and provide their autocompletes inside your current module's file, use the conventional `.merlin` file at the root of your project.
