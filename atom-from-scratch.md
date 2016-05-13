@@ -27,7 +27,7 @@ This package supports linting, autocompletion, showing types, code navigation, d
 
 #### Other useful packages
 
-Ocaml related: `language-ocaml, ocaml-indent, linter (required by nuclide and ocaml-merlin)`
+Ocaml related: `language-ocaml, ocaml-indent, linter (required by nuclide and ocaml-merlin)`  
 Other: `minimap, minimap-linter, vim-mode, ex-mode, build, build-make, script`
 
 ### Configuration
