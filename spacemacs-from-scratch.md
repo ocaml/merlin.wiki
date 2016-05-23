@@ -92,7 +92,7 @@ And ... That's it ... You are in business. Enjoy a (nearly complete) IDE for OCa
 
 ![bench](http://i.imgur.com/6TS8cBE.png)
 
-ocaml layer key-bindings  
+* ocaml layer key-bindings  
 **Note :** ~,~ can be used for ~SPC m~  
 ![bindings_help](http://i.imgur.com/8AcuVQA.png)
 
