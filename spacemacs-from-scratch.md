@@ -88,7 +88,7 @@ Some results below .
 * Code from [c-cube_iterators](https://github.com/c-cube/iterators_bench)  and [c-cube_sequence](https://github.com/c-cube/sequence)
 * Screenshots obtained directly without ANY changes to the basic .spacemacs configuration file.  
 
-![spacemacs](http://imgur.com/2q8cp9L.png)
+![spacemacs](http://i.imgur.com/5dWshZu.png)
 
 **Note :** ~,~ can be used for ~SPC m~  
 ![bindings_help](http://i.imgur.com/PgySUF8.png)
