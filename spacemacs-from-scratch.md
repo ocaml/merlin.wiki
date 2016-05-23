@@ -80,7 +80,6 @@ In the dotspacemacs-configuration-layers
 Restart Emacs.
 
 And ... That's it ... You are in business. Enjoy a (nearly complete) IDE for OCaml.  
-Some results below .
 
 ### Screenshots
 
