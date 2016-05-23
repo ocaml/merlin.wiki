@@ -94,7 +94,7 @@ Some results below .
 ![bench](http://i.imgur.com/6TS8cBE.png)
 
 **Note :** ~,~ can be used for ~SPC m~  
-![bindings_help](http://i.imgur.com/72itG3O.png)
+![bindings_help](http://i.imgur.com/8AcuVQA.png)
 
 ### Conclusion
 This is the simplest configuration possible but ,of course, you are free to change/add/modify absolutely everything.  
