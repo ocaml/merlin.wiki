@@ -91,7 +91,7 @@ Some results below .
 ![spacemacs](http://i.imgur.com/DGkrp9k.png)
 
 **Note :** ~,~ can be used for ~SPC m~  
-![bindings_help](http://i.imgur.com/PgySUF8.png)
+![bindings_help](http://i.imgur.com/72itG3O.png)
 
 ### Conclusion
 This is the simplest configuration possible but ,of course, you are free to change/add/modify absolutely everything.  
