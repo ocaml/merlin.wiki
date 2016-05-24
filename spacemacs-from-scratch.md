@@ -85,7 +85,7 @@ And ... That's it ... You are in business. Enjoy a (nearly complete) IDE for OCa
 
 **Notes :** 
 * Code from [c-cube_iterators](https://github.com/c-cube/iterators_bench)  and [c-cube_sequence](https://github.com/c-cube/sequence)
-* Screenshots obtained directly without ANY changes to the basic .spacemacs configuration file.  
+* Screenshots obtained directly without ANY other changes to the .spacemacs configuration file.  
 
 ![spacemacs](http://i.imgur.com/C68d2YJ.png)  
 
