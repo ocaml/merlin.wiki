@@ -94,7 +94,7 @@ And ... That's it ... You are in business. Enjoy a (nearly complete) IDE for OCa
 
 * ocaml layer key-bindings  
 **Note :** ~,~ can be used for ~SPC m~  
-![bindings_help](http://i.imgur.com/pufwNGX.png?1)
+![bindings_help](http://i.imgur.com/fKSLKJ0.png)
 
 ### Conclusion
 This is the simplest configuration possible but ,of course, you are free to change/add/modify absolutely everything.  
