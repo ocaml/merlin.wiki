@@ -150,7 +150,7 @@ There are mainly two ways Merlin can help you browse the source of you project.
 One, which one can find in nearly every IDE on the planet, is a *jump to
 definition* facility, accessible through the `:MerlinLocate` command.
 That command is to be used in the same way as `:MerlinTypeOf`: either you give it an
-argument (an arbitatry identifier, but no expressions, for obvious reasons) or
+argument (an arbitrary identifier, but no expressions, for obvious reasons) or
 you place it on a word of your buffer and call it without arguments.
 
 Note that it might happen that merlin fails to find the definition location of
