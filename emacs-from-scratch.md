@@ -63,7 +63,7 @@ Discovering the emacs mode
 
 Merlin doesn't provide syntax highlighting nor indentation.
 It is a minor mode that can be enabled on top of one of the OCaml modes,
-`caml-mode` and `tuareg-mode`.
+`caml-mode` and `tuareg-mode`.  It will add completion, navigation, etc on top.
 
 To enable the mode, type:
 
