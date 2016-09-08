@@ -22,8 +22,7 @@ Then add the following at the end of your emacs configuration file (for instance
       (add-to-list 'load-path (expand-file-name "emacs/site-lisp" opam-share))
       (autoload 'merlin-mode "merlin" nil t nil)
       (add-hook 'tuareg-mode-hook 'merlin-mode t)
-      (add-hook 'caml-mode-hook 'merlin-mode t)
-      (setq merlin-command 'opam)))
+      (add-hook 'caml-mode-hook 'merlin-mode t)))
 
 Then whenever you start emacs, merlin will be loaded. Try it by issuing (in
 emacs) `M-x merlin-version`. It should display the version of merlin you are using.
@@ -50,16 +49,23 @@ The process is similar to the installation with opam, you have to append to your
 emacs configuration file (for instance `~/.emacs.el`):
 
     (add-to-list 'load-path "<PREFIX>/share/emacs/site-lisp")
-    (require 'merlin)
+    (autoload 'merlin-mode "merlin" nil t nil)
+    (add-hook 'tuareg-mode-hook 'merlin-mode t)
+    (add-hook 'caml-mode-hook 'merlin-mode t)
+    (setq merlin-command "<PREFIX>/bin/ocamlmerlin")
 
 where `<PREFIX>` is the prefix you specified to the configure script of merlin
 in the previous step. You can now restart emacs and check if that worked by
-issuing `M-x merlin-version`.
+executing `M-x merlin-version`.
 
 Discovering the emacs mode
 --------------------------
 
-To enable the mode, issue:
+Merlin doesn't provide syntax highlighting nor indentation.
+It is a minor mode that can be enabled on top of one of the OCaml modes,
+`caml-mode` and `tuareg-mode`.
+
+To enable the mode, type:
 
     M-x merlin-mode
     
