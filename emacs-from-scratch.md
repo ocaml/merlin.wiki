@@ -1,8 +1,12 @@
 This document is a work in progress, any feedback or addition is welcomed.
 
 There are two ways of installing merlin: through opam and manually. If
-you do not wish to try the development version, it is recommended to install merlin through opam.
+you do not wish to try the development version, it is recommended to
+install merlin through opam.
 
+Keep your existing `tuareg-mode` or `caml-mode` configuration.
+Merlin doesn't provide syntax highlighting nor indentation.
+It is a minor mode that can be enabled on top of one of the existing OCaml modes.  It will add completion, navigation, etc on top.
 
 Installing merlin and its emacs mode with opam
 ----------------------------------------------
@@ -60,10 +64,6 @@ executing `M-x merlin-version`.
 
 Discovering the emacs mode
 --------------------------
-
-Merlin doesn't provide syntax highlighting nor indentation.
-It is a minor mode that can be enabled on top of one of the OCaml modes,
-`caml-mode` and `tuareg-mode`.  It will add completion, navigation, etc on top.
 
 To enable the mode, type:
 
