@@ -23,7 +23,7 @@ The latest version of Merlin can also be used :
 ```
 opam pin add merlin https://github.com/the-lambda-church/merlin.git
 ```
-* A recent Emacs installation (version 24.3 or newer)
+* A recent Emacs installation (version 24.4 or newer)
 
 
 ### Spacemacs installation
