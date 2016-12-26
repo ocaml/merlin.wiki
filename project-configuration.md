@@ -57,20 +57,18 @@ PKG lwt lwt.unix
 ### Syntax extensions
 
 As said in the other guides, Merlin has specifics support for syntax extensions,
-however not all are enabled by default. Those who aren't enabled are the one
+however not all are enabled by default. Those which aren't enabled are the one
 introducing new keywords.
 For the moment these extensions are :
 
-- here
-- lwt
-- js
-- ounit
-- nonrec
-- pipebang 
+- lwt (camlp4 extension)
+- meta (MetaOCaml dialect)
 
 You can use the directive `EXT` in your .merlin to selectively activate these
 extensions.
 For example : `EXT lwt`.
+
+Note: nowadays, PPX are the preferred way to extend the language. They can be specified like any other package. Other syntax extensions are deprecated and may disappear soon.
 
 ## The FLG directive
 
