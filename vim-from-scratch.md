@@ -207,7 +207,7 @@ When you want to use external libraries that you installed with findlib (that's
 the case when you install them with opam) you need to tell merlin which ones you
 use.
 
-You can do that on a per-session basis using the `:Use` command followed by the
+You can do that on a per-session basis using the `:MerlinUse` command followed by the
 name of the package (completion on packages name is provided, but you can always
 call `ocamlfind list` from a shell to have the list of installed packages).
 
