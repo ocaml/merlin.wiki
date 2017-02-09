@@ -68,7 +68,7 @@ You can use the directive `EXT` in your .merlin to selectively activate these
 extensions.
 For example : `EXT lwt`.
 
-Note: nowadays, PPX are the preferred way to extend the language. They can be specified like any other package. Other syntax extensions are deprecated and may disappear soon.
+Note: nowadays, PPX are the preferred way to extend the language. They can be specified like any other package or using `FLG -ppx path-to-executable`. Other syntax extensions are deprecated and may disappear soon.
 
 ## The FLG directive
 
