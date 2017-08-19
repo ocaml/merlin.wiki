@@ -15,6 +15,10 @@ If not present, you can use :
 ```
 git clone --depth 1 --branch release https://github.com/adobe-fonts/source-code-pro.git ~/.fonts/adobe-fonts/source-code-pro
 ```
+and have the system aware of the new font with
+```
+fc-cache -f -v
+```
 * The OCaml layer requires Merlin, utop & ocp-indent. The easiest method is to install these OPAM packages with :
 ```
 opam install merlin utop ocp-indent
