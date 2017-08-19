@@ -11,11 +11,11 @@ Spacemacs easy by just adding a layer name in the .spacemacs configuration file.
 I'm going to have the steps listed for Linux but it should be very similar for OS X.
 
 * By default Spacemacs use the 'Source Code Pro' fonts.
-If not present, you can use : 
+  If not present, you can use: 
 ```
 git clone --depth 1 --branch release https://github.com/adobe-fonts/source-code-pro.git ~/.fonts/adobe-fonts/source-code-pro
 ```
-and have the system aware of the new font with
+  and have the system aware of the new fonts with:
 ```
 fc-cache -f -v
 ```
