@@ -83,7 +83,7 @@ on how to access them from vim.
 Merlin knows about the syntax and type errors of your code. And it can tell vim
 about it.
 
-You can get this list in manually by running `:MerlinErrorCheck` commad.
+You can get this list in manually by running `:MerlinErrorCheck` command.
 
 Otherwise, we recommend using [Syntastic](https://github.com/scrooloose/syntastic)
 for displaying these errors. Add this to your .vimrc to integrate it with merlin:
