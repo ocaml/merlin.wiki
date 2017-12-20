@@ -129,6 +129,12 @@ For example:
 Notice here that the cursor is on `map`, if it were on `Option` then the
 signature of the `Option` module would have been printed.
 
+If instead, you have a `No type annotations (.annot) file found` error, that is your Vim/NeoVim's
+default OCaml settings messing up the `<LocalLeader>t` mapping. Either map something else to trigger
+`:MerlinTypeOf<return>` or add `let no_ocaml_maps=1` to your `.vimrc/init.vim` to stop it and a bunch of
+other (old/outdated) mappings for OCaml from being loaded. More details are in the file
+`/usr/share/nvim/runtime/ftplugin/ocaml.vim`.
+
 Note also that you can *grow* (or shrink!) the expression you want to type using `:MerlinGrowEnclosing` (`<Localleader>n`) or `:MerlinShrinkEnclosing` (`<Localleader>p`), for example on my previous code:
 
 ![:MerlinGrowEnclosing](vim_grow.png)
