@@ -25,7 +25,7 @@ opam install merlin utop ocp-indent
 ```
 The latest version of Merlin can also be used :
 ```
-opam pin add merlin https://github.com/the-lambda-church/merlin.git
+opam pin add merlin --dev-repo
 ```
 * A recent Emacs installation (version 24.4 or newer)
 
