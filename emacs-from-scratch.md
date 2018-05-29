@@ -129,9 +129,8 @@ named `merlin-ac-source` and do nothing about it. If you issue:
     (setq merlin-ac-setup 'easy)
     
 it will enable auto-complete in merlin buffers and add the merlin source to the
-default sources. You can now use auto-complete as you usually do.  
-On top of that merlin defines a binding `C-c <tab>` (`merlin-try-completion`)
-that calls explicitly auto-complete.
+default sources. You can now use auto-complete as you usually do, or run `M-x auto-complete`.
+If you have not configured auto-complete, see [its documentation](https://github.com/auto-complete/auto-complete).
 
 Using auto-complete-mode you should see something looking like this:
 
