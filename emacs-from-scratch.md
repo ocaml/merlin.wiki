@@ -257,7 +257,7 @@ Merlin has specifics support for syntax extensions, however not all are enabled
 by default. Those who aren't enabled are the one introducing new keywords, lwt
 for example.
 
-You can activate these by using the `M-X merlin-extension-enable`, or putting an
+You can activate these by using the `M-x merlin-extension-enable`, or putting an
 `EXT` directive in the .merlin of your project.
 
 Troubleshooting
