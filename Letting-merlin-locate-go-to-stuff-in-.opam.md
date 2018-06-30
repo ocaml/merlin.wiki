@@ -16,4 +16,4 @@ Now if you do `find ~/.opam -name '*.cmt'` you should see a bunch of .cmt files,
 
 If you want all your sources to be available in your .merlin, https://gist.github.com/unhammer/c1ac7320141f09ac38e0 will auto-create a .merlin for you – with this you should be able to use merlin-locate on symbols like `Pcre.replace` and go straight to the definition.
 
-(Follow https://github.com/the-lambda-church/merlin/issues/235 on making merlin do more of this automatically.)
+(Follow https://github.com/ocaml/merlin/issues/235 on making merlin do more of this automatically.)
