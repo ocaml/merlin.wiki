@@ -1,3 +1,5 @@
+# The .merlin file
+
 This page regroups all the information required to "configure" your projects,
 i.e. inform Merlin about the structure of your projects.
 
