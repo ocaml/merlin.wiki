@@ -177,63 +177,26 @@ The other way of browsing your project is through the commands `:ML` and `:MLI`
 which expect a module name as an argument (completion is provided!) and open the
 corresponding file.
 
-## Getting further
+## Configuring Merlin
 
-### Configuring your project
-Or " *why doesn't merlin know about my other files?* "
+See [project configuration](project-configuration) for a full
+description of `.merlin` files.
 
-By default, when you edit a file in a directory `foo/` merlin will add `foo/` to
-its load path. As your projects grow however, your files will often be spread
-among several (sub)directories, at this point you will need to inform merlin
-about the structure of your project.
+### Directives used by Vim
 
-To do that, you need to create a `.merlin` file at the root of your project.
-A `.merlin` file will look something like :
+`S` in `.merlin` files is used for the `:ML` and `:MLI` commands.
 
-    # structure of my awesome project
-    S src
-    S src/foo
-    S src/bar
+`B` is used for `:MerlinLocate`.
 
-    B _build/src
-    B _build/src/foo
-    B _build/src/bar
+`PKG` is used for findlib/opam packages. You can also declare packages
+on a per-session basis using the `:MerlinUse` command followed by the
+name of the package (completion on packages name is provided, but you
+can always call `ocamlfind list` from a shell to have the list of
+installed packages).
 
-The `S` directive tells merlin where to find source files (for you use with the
-`:ML` and `:MLI` commands) and the `B` tells it where to find cmi (used for
-basically everything) and cmt (used for :MerlinLocate) files.
-
-There is a lot more to `.merlin` files than just `S` and `B`. Have a look at
-[the power guide to .merlin](project-configuration) to know more.
-
-### Using libraries
-Or " *merlin complains about 'Unbound module Core'* "
-
-When you want to use external libraries that you installed with findlib (that's
-the case when you install them with opam) you need to tell merlin which ones you
-use.
-
-You can do that on a per-session basis using the `:MerlinUse` command followed by the
-name of the package (completion on packages name is provided, but you can always
-call `ocamlfind list` from a shell to have the list of installed packages).
-
-Or you can set it once and for all for your project by adding the directive
-`PKG` followed by packages name to the .merlin of your project.
-For example :
-
-    PKG core lwt
-
-### Using syntax extensions
-Or " *merlin complains about 'Unbound value lwt'* "
-
-Merlin has specifics support for syntax extensions, however not all are enabled
-by default. Those which aren't enabled are the one introducing new keywords, lwt
-for example.
-
-Again you can choose to enable/disable these on a per-session basis with
-`:MerlinExtEnable` and `:MerlinExtDisable` again followed by a name (completion
-is once more provided).  
-Or you can set them in your .merlin with the `EXT` directive.
+`EXT` is used for syntax extensions. You can also declare extensions
+on a per-session basis with `:MerlinExtEnable` and `:MerlinExtDisable`
+again followed by a name (completion is once more provided).
 
 ## Troubleshooting
 
@@ -252,5 +215,3 @@ If they aren't, add `filetype plugin on` to your `.vimrc`.
 
 That should be enough to ensure that merlin is indeed running (or to identify
 the problem, if it wasn't).
-
-TODO: continue.
