@@ -1,5 +1,3 @@
-This document is a work in progress, any feedback or addition is welcomed.
-
 There are two ways of installing merlin: through opam and manually. If
 you do not wish to try the development version, it is recommended to
 install merlin through opam.
@@ -200,70 +198,26 @@ the identifier you gave him. Several things might explain that:
 
 If it doesn't work, but none of the above explains why, open an issue!
 
-Going further
--------------
+## Configuring Merlin
 
-### Configuring your project
+See [project configuration](project-configuration) for a full
+description of `.merlin` files.
 
-Or " *why doesn't merlin know about my other files?* "
+### Per-session configuration
 
-By default, when you edit a file in a directory `foo/` merlin will add `foo/` to
-its load path. As your projects grow however, your files will often be spread
-among several (sub)directories, at this point you will need to inform merlin
-about the structure of your project.
+You can use the `merlin-use` command to tell Merlin that you're using
+a findlib/opam package. This will prompt you for a package name
+(completion on packages name is provided, but you can always call
+`ocamlfind list` from a shell to have the list of installed packages).
 
-To do that you need to create a `.merlin` file at the root of your project.
-A `.merlin` file will look something like :
+This is equivalent to the `PKG` directive in
+`.merlin`.
 
-    # structure of my awesome project
-    S src
-    S src/foo
-    S src/bar
-
-    B _build/src
-    B _build/src/foo
-    B _build/src/bar
-
-The `S` directive tells merlin where to find source files and the `B`
-tells it where to find cmi (used for basically everything) and cmt
-(used for `merlin-locate`) files.
-
-There is a lot more to `.merlin` files than just `S` and `B`. Have a look at
-[the power guide to .merlin](project-configuration) to know more.
-
-### Using libraries
-Or " *merlin complains about 'Unbound module Core'* "
-
-When you want to use external libraries that you installed with findlib (that's
-the case when you install them with opam) you need to tell merlin which ones you
-use.
-
-You can do that on a per-session basis using the `merlin-use` command which will
-prompt you for a package name (completion on packages name is provided, but you
-can always call `ocamlfind list` from a shell to have the list of installed
-packages).
-
-Or you can set it once and for all for your project by adding the directive
-`PKG` followed by packages name to the .merlin of your project.
-For example :
-
-    PKG core lwt
-
-
-### Using syntax extensions
-Or " *merlin complains about 'Unbound value lwt'* "
-
-Merlin has specifics support for syntax extensions, however not all are enabled
-by default. Those who aren't enabled are the one introducing new keywords, lwt
-for example.
-
-You can activate these by using the `M-x merlin-extension-enable`, or putting an
-`EXT` directive in the .merlin of your project.
+You can enable syntax extensions with `M-x
+merlin-extension-enable`. This is equivalent to `EXT` in `.merlin`.
 
 Troubleshooting
 ---------------
 
 It happens that merlin and emacs get desynchronized.  In this case,
 you can always issue `merlin-restart-process` to start from a fresh state.
-
-TODO.
