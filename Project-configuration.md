@@ -101,7 +101,7 @@ directly from the command line; i.e. adding `FLG -rectypes` will cause Merlin to
 be launched with the `-rectypes` flag.
 
 You can get a full list of flags (and their meaning) by calling
-`ocamlmerlin -help`.
+`ocamlmerlin single -help`.
 
 ## REC: Recurse into direcotires
 
