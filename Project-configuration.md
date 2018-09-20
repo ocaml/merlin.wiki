@@ -103,7 +103,7 @@ be launched with the `-rectypes` flag.
 You can get a full list of flags (and their meaning) by calling
 `ocamlmerlin single -help`.
 
-## REC: Recurse into direcotires
+## REC: Recurse into directories
 
 The `REC` directive will continue search of `.merlin` files in parent directories.
 This is useful to map project configuration to the directory structure of a project.
