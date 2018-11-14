@@ -6,6 +6,8 @@ Keep your existing `tuareg-mode` or `caml-mode` configuration.
 Merlin doesn't provide syntax highlighting nor indentation.
 It is a minor mode that can be enabled on top of one of the existing OCaml modes.  It will add completion, navigation, etc on top.
 
+`merlin-mode` can also show you errors, but flycheck users might prefer [https://github.com/flycheck/flycheck-ocaml](https://github.com/flycheck/flycheck-ocaml) to ensure errors are always shown.
+
 Installing merlin and its emacs mode with opam
 ----------------------------------------------
 
