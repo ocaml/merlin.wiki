@@ -77,6 +77,14 @@ For example:
 PKG lwt lwt.unix
 ```
 
+Or for the package Base:
+
+```
+PKG base
+```
+
+Note that directive should probably be lower-case, and will fail silently if it's `PKG Base` (it probably needs to match what is passed to `ocamlfind`).
+
 ### EXT: Syntax extensions
 
 Merlin has specifics support for syntax extensions,
