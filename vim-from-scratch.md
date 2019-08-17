@@ -34,7 +34,7 @@ instructions printed by opam after installing merlin, i.e. run
     opam user-setup install
 
 That enabled completions in vim.  If there's already a .vimrc, user-setup
-doesn't setup everything merlin needs in it.
+doesn't set up everything merlin needs in it.
 
 ### With opam
 
