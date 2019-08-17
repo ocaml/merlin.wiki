@@ -26,6 +26,16 @@ That being said, it might make sense to install it from git:
 
 With that in mind, feel free to choose the option you prefer.
 
+### With opam and OCaml 4.0.6
+
+For OCaml 4.0.6/opam 2.0.5 and if you don't have a .vimrc, just follow the
+instructions printed by opam after installing merlin, i.e. run
+
+    opam user-setup install
+
+That enabled completions in vim.  If there's already a .vimrc, user-setup
+doesn't setup everything merlin needs in it.
+
 ### With opam
 
 Just run (should work on 4.00.1 and 4.01.0):
