@@ -74,7 +74,7 @@ is in `/some/path/merlin/vim` then you need to add:
     set rtp+=/some/path/merlin/vim
 
 To your .vimrc.  
-You can the generate the documentation using:
+You can then generate the documentation using:
 
     :helptags /some/path/merlin/vim/doc
 
