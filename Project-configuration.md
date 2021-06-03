@@ -113,7 +113,11 @@ You can get a full list of flags (and their meaning) by calling
 
 ## REC: Recurse into directories
 
-The `REC` directive will continue search of `.merlin` files in parent directories.
+```
+REC
+```
+
+The `REC` directive tells Merlin to include the configuration from the next `.merlin` file in file hierarchy.
 This is useful to map project configuration to the directory structure of a project.
 
 For instance consider this hierarchy:
@@ -131,7 +135,6 @@ Files in:
 - `./` will be edited with only `./.merlin` configuration active,
 - `./src` will be edited with both `./.merlin` and `./src/.merlin` active,
 - `./lib/first` will be edited with `./.merlin`, `./lib/.merlin` and `./lib/first/.merlin` active,
-- …
 
 ## PRJ: Projects (Deprecated)
 
