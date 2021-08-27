@@ -21,7 +21,7 @@ opam) you can try to run `ocamlmerlin`.
 
 Then add the following at the end of your emacs configuration file (for instance `~/.emacs.el`) :
 
-    (let ((opam-share (ignore-errors (car (process-lines "opam" "config" "var" "share")))))
+    (let ((opam-share (ignore-errors (car (process-lines "opam" "var" "share")))))
      (when (and opam-share (file-directory-p opam-share))
       (add-to-list 'load-path (expand-file-name "emacs/site-lisp" opam-share))
       (autoload 'merlin-mode "merlin" nil t nil)
