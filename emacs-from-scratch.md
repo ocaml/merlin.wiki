@@ -200,19 +200,34 @@ the identifier you gave him. Several things might explain that:
 
 If it doesn't work, but none of the above explains why, open an issue!
 
+### Case analysis (destruct)
+
+Destruct is a powerful feature of Merlin that allows one to generate and 
+manipulate pattern matching expressions. 
+
+The main command, `M-x merlin-destruct` <kbd>C-d</kbd>, behaves differently 
+depending on the cursor's context:
+
+When called on:
+- an expression it replaces it by a pattern matching over it's constructors
+
+- a wildcard pattern in a matching it will refine it if possible
+
+- a pattern of a non-exhaustive matching it will make the pattern matching
+  exhaustive by adding missing cases
+
 ### Expression construction (since 4.3.1)
 
 Merlin provides commands to browse and fill typed holes (`_`). Such holes 
 sometimes appear in the result of other commands like `destruct` and can also
 also be inserted manually in the source code to get access to code generation.
 
-
 - `M-x merlin-next-hole` and `M-x merlin-previous-hole` \
 Navigates to the next or previous typed hole (`_`) in the buffer.
 
 - `M-x merlin-construct` \
 Provides valid type-based constructions when the cursor is on a typed hole (`_`) that
-could fill this hole. Can be used in alternance with `destruct`.
+could fill this hole. Can be used in alternation with `destruct`.
 
 ## Configuring Merlin
 
