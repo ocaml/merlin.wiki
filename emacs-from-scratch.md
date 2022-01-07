@@ -200,6 +200,20 @@ the identifier you gave him. Several things might explain that:
 
 If it doesn't work, but none of the above explains why, open an issue!
 
+### Expression construction (since 4.3.1)
+
+Merlin provides commands to browse and fill typed holes (`_`). Such holes 
+sometimes appear in the result of other commands like `destruct` and can also
+also be inserted manually in the source code to get access to code generation.
+
+
+- `M-x merlin-next-hole` and `M-x merlin-previous-hole` \
+Navigates to the next or previous typed hole (`_`) in the buffer.
+
+- `M-x merlin-construct` \
+Provides valid type-based constructions when the cursor is on a typed hole (`_`) that
+could fill this hole. Can be used in alternance with `destruct`.
+
 ## Configuring Merlin
 
 See [project configuration](project-configuration) for a full
