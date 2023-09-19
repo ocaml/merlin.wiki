@@ -167,7 +167,7 @@ If there is an active region, it will instead display the type of the region.
 Further calls to `C-c C-t` will improve the verbosity of the displayed
 type, by expanding aliases.
 
-Also, note that `merlin-type-expr` (`C-c t` by default) will prompt you for an
+Also, note that `merlin-type-expr` (`C-u C-c C-t`) will prompt you for an
 arbitrary expression and will try to type it in the context active at your
 cursor position.
 
@@ -205,8 +205,8 @@ If it doesn't work, but none of the above explains why, open an issue!
 Destruct is a powerful feature of Merlin that allows one to generate and 
 manipulate pattern matching expressions. 
 
-The main command, `M-x merlin-destruct` <kbd>C-d</kbd>, behaves differently 
-depending on the cursor's context:
+The main command, `M-x merlin-destruct` (<kbd>C-c M-d</kbd> or <kbd>C-c |</kbd>),
+behaves differently depending on the cursor's context:
 
 When called on:
 - an expression it replaces it by a pattern matching over it's constructors
