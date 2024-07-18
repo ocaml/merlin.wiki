@@ -97,7 +97,7 @@ Florian: Suggestion for next meeting: focus on structured compiler diagnostics
 
 Sonja: Which part of the editor stack are Andrey and Darius intersted in contributing?
 
--  Andrey: At Ahref, they have both backend and frontend in OCaml, some of the code is shared between the two, Melange build frontend, OCaml builds backend. We'd love the editor tooling to understand which modality we're in. They've already done some work on dune's configuration on this. They've currently built an OCaml extension. Works very nicely with the whole Merlin stack. However, there are a few concrete feature use cases that fail. So I'd like to understand Merlin better to understand what's failing.
+-  Andrey: At Ahrefs, we have both backend and frontend in OCaml, some of the code is shared between the two, Melange builds frontend, OCaml builds backend. We'd love the editor tooling to understand which modality we're in. We've already done some work on dune's configuration on this. We've currently built an OCaml extension. Works very nicely with the whole Merlin stack. However, there are a few concrete feature use cases that fail. So I'd like to understand Merlin better to understand what's failing.
 
 - Darius: I'm interested in improving the interactions between editor support and toplevel. Also interested in the interaction with the debugger.
 
