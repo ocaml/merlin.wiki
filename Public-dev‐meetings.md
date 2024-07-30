@@ -13,7 +13,7 @@
 - [x] Sonja (@pitag-ha)
 - [x] Florian Angeletti (@octachron)
 - [x] Nicolas Ojeda Bär (@nojb)
-- [x] Edwin Ansari 
+- [x] Edwin Ansari (@edwinans)
 - [x] Kento Okura (@kentookura)
 - [x] Lucas Menou
 - [x] Manas Jayanth (@ManasJayanth)
