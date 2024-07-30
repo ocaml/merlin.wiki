@@ -1,10 +1,122 @@
-# Next meeting: Thursday 25th of July at 5pm CEST
+# Next meeting: to be announced (most likely in September)
 
-We have two talks scheduled 👀:
-- @octachron will present is work on structured compiler output
-- @nojb will present a tool used at Lexify to search by type in the codebase
 
-# Meeting notes of previous meetings
+# Previous meetings' notes
+
+## 25/07/2024
+
+### Present
+
+- [x] Ulysse (@voodoos)
+- [x] Xavier (@xvw)
+- [x] Pizzie (@PizieDust
+- [x] Sonja (@pitag-ha)
+- [x] Florian Angeletti (@octachron)
+- [x] Nicolas Ojeda Bär (@nojb)
+- [x] Edwin Ansari 
+- [x] Kento Okura (@kentookura)
+- [x] Lucas Menou
+- [x] Manas Jayanth (@ManasJayanth)
+- [x] Guillaume Huysmans
+
+### Agenda
+
+- Introduction / Tour de table
+- Florian talks about structured compiler output
+- Nojb presents typed-grep
+- Issues/PR dicussion
+
+### Notes
+
+#### Introduction / Tour de table
+
+- Ulysse, Sonja, Xavier, Pizie, Tarides, editors team
+- Florian, Inria Paris, works mostly on the compiler (typer and error messages)
+- Edwin, Lexifi, software engineer doing OCaml
+- Kento contributor to a math-oriented language implemented in OCaml ([Forester](https://github.com/jonsterling/ocaml-forester)) they are interested in adding editor support
+- Nicolas, Lexifi, contributes to various parts of the ecosystem
+- Lucas: newcomer in the ecosystem, curious
+- Manas, worked on esy, interested in dev tools
+
+
+#### Florian presentation [RFC](https://github.com/ocaml/RFCs/pull/45)
+- Goal: output structured compiler diagnostics that other tools can read
+- Example: F(X)(Y)(Z) the error is on the whole expr, should be on Z. The compiler uses colors for that ! This does not translate to lsp message
+- Text format is not the right way to communicate this kind of information
+- A multi-year effort for the compiler to output a structured format
+- First effort in JSON done by an intern: it was a bit too centered on the JSON format and concerns about evolution
+- Florian has a solution he likes quite a lot, he emits structured formatting information in sexp or json
+- For more information there is a rfc: [Structured diangostics for the compiler](https://github.com/ocaml/RFCs/pull/45)
+- Will be part of a future release (not 5.3). Subtyping rules are used for minor updates.
+
+Q: Your format is a symbolic repr. of a sequence of actions in format. You then need to interpret it ?
+
+A: You can call the existing interpreters in Syntax_doc or do simple things tailored for your use case
+
+Q: Is it only for errors ?
+
+A: It is for everything outputted by the compiler
+
+Q: What about tools called by the compiler that output to stdout
+
+A: We should redirect these to a file
+
+Q: Availability as a library
+
+A: Will be in compiler-libs (and later in an independent library)
+
+Q: What about a "more simpler output" instead of a format-based one
+
+A: Open to discussion ;)
+
+Q: How many more tools do you plan to add to support users adapt to this new format?
+
+A: compiler only need a serializer. No plans to ship a deserializer.
+
+Q) Is there some notion of unique ID's for the errors
+
+A) No, we only have a list of error messages and not a tree.
+
+Q) Is it planned for 5.3?
+
+A) No, after. There is a worry about PR review time at the moment.
+
+
+#### Nicolas presentation
+
+- A grep tool they use at lexify `grep_svn`that is able to grep into the cmt files (and iterates on the Typedtree)
+- Semantic search of OCaml values, can find values/expressions of a particular type
+
+Examples:
+- `grep_svn -cmt 'List.filter'`
+- `grep_svn -cmt '(__ (__ : floatarray): float array)'` 
+- `grep_svn -cmt  'List.rev __ @ __'`
+- `grep_svn -cmt 'match __ with None -> __ | Some __1 -> Some __1'`
+- `grep_svn -cmt 'List.fold_left __ __ (List.map __ __)'`
+- `grep_svn -cmt 'Stdlib.max (__:float) __'`
+
+Q) Can flags be added to restrict the search size to a particular directory or list of files?
+
+A) The possibilities are endless, can be easily modified for new functionality.
+
+Q) Can we use this tool (is it opensource)?
+
+A) Not at the moment, mostly used at LexiFi and quite specific. Probably open-sourcable. But would also be fairly simple to re-implement.
+
+Q) Does the tool reconstructs the path of identifiers?
+
+A) No it doesn't. Does a path comparison.
+
+Q) While working on the compiler, there is a lot of instances of longident comparisons. Could grep_svn fine these instances?
+
+A) Yes, probably
+
+Q) Is it only a grep-like? What about sed? Can it be used to edit the code/rewrite?
+
+A) Not implemented "yet". Should be possible to extend grep_svn with rewriting capabilities.
+
+#### Issues/PR dicussion
+We reached the end of the meeting slot at the end, so we did not tackle the last agenta item.
 
 ## 27/07/2024
 
