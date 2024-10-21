@@ -64,6 +64,11 @@ B _build/typing
 
 Globbing also works for build paths, for instance `B _build/*`.
 
+### Hidden deps
+
+In OCaml 5.2 a notion of "hidden dependencies" was introduced into the compiler, via the `-H` flag. 
+Such dependencies should be provided to Merlin using the directives `SH` and `BH`. Their usage is similar to the one of `S` and `B` .
+
 ### PKG: Packages
 
 *why does merlin complain about 'Unbound module Core'?*
@@ -144,3 +149,8 @@ The `PRJ` directive takes as argument a key indexing global state.
 
 When editing ml files configured by different `.merlin` files with the same `PRJ` key, they would all be loaded in the same namespace.
 The `PRJ` directive is now deprecated. Instead, the path of the `.merlin` file is used as the key.
+
+## Project-wide features
+
+## INDEX
+Use the INDEX directive to inform Merlin about the existence of an index that can be used for project-wide occurrences queries. Multiple indexes can be specified. Globing can be used.
