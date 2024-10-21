@@ -152,5 +152,5 @@ The `PRJ` directive is now deprecated. Instead, the path of the `.merlin` file i
 
 ## Project-wide features
 
-## INDEX
+### INDEX
 Use the INDEX directive to inform Merlin about the existence of an index that can be used for project-wide occurrences queries. Multiple indexes can be specified. Globing can be used.
