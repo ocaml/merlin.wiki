@@ -126,6 +126,7 @@ candidates and their types.
 By default, if auto-complete is installed, merlin will only register a source
 named `merlin-ac-source` and do nothing about it. If you issue:
 
+    (require 'merlin-ac)
     (setq merlin-ac-setup 'easy)
     
 it will enable auto-complete in merlin buffers and add the merlin source to the
