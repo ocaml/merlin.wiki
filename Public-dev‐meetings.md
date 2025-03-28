@@ -3,6 +3,78 @@
 
 # Previous meetings' notes
 
+## 28/03/2025
+### Present
+-[x] Pixie Dust
+-[x] Gerard Vemeulen
+-[x] Jack Joergensen
+-[x] Jean-Marc Eber
+-[x] Arthur Wendling
+-[x] Xavier Van de Woestyne
+-[x] Nicolas Ojeda Bar
+-[x] Ulysee Gerard
+-[x] Joy Odinaka
+
+
+### Agenda
+- Introduction / Tour de table
+- Xavier talks about the brand new Emacs mode `ocaml-eglot` that interfaces with OCaml-LSP server
+- Questions
+- Issues/PR dicussions
+
+### Introduction
+- Pixie, Xavier, Ulysse, Arthur work at Tarides
+- Gerard is retired and is learning OCaml
+- Jean-Marc is the CEO and Founder of LexiFi and is interested in OCaml tooling
+- Nicolas works at LexiFi
+- Joy Odinaka loves writing OCaml and is interested in editor tooling.
+
+### Presentation by Xavier
+- 2013 Fred and Thomas release Merlin, one of the first "language server", with support for acme, emacs and vim.
+- lsp arrived with vscode and became a standard
+- our goal is to use lsp in emacs too.
+- lsp is very nice but tied to languages that looks like typescript 
+- we added a lot of custom requests to provide the usual ocaml-centic features
+- it became hard to maintain the legacy Merlin mode.
+- Ocaml-eglot is available at https://github.com/tarides/ocaml-eglot and also on MELPA
+- Every command is prefixed with `ocaml-eglot`. For example `ocaml-eglot-construct`
+
+- Xavier presents how to install the mode and configure it.
+- N: is it possible to use ocp indent for formatting ? X: yes, but you need a mode like reformater from steve purcell. But formatting is part of the LSP protocol and the server uses ocamlformat so you cannot use eglot format for that.
+
+- There is a new major mode to replace tuareg: Neocaml
+
+### Questions
+- JME: thank you for the presentation. Is there currently one argument that would argue for staying with Merlin instead of migrating. X: I think Merlin is still a bit better for errors management and diplay, we will work on that. THere a two important reason to migrate: eglot is maintained by Emacs maintainers, it's probably faster and more efficient. 2nd we might stop add features to the vanilla merlin. The final goal is to deprecated merlin.el at some point. (snif)
+
+- G: should I use Tuareg ? X: yes it is the better working major mode for now.
+
+- Nojb: why do we stick with separate modes for syntax highlighting like tuareg. Why not only ocaml-eglot ? X: I think in a perfect roadmap we want to support more different workflows instead of fixing one. Tree sitter is the current trend to abstract syntac highlighting form the syntax tree. The goal is to have mode that plays well with other because it is complicated to make a choice.
+
+- Nojb: difference between caml-mode and tuareg-mode X: I prefer caml-mode which has less features than Tuareg but they all work.
+
+- G: what does the opam-switch-mode ? X: it allows switching from emacs
+
+- They are going to test ocaml-eglot, especially since a recent big patch made things slower.
+- Jean-Marc: Is there currently an argument that will argue for staying with Merlin instead of migrating to ocaml-eglot?
+- X: For some features like for eaample error recovery and displaying merlin is more accurate that ocaml-eglot but this will change soon. ocaml-eglot is faster and more performant and merlin may not receive new updates in the long run. 
+- X: Currently there's no dedicated maintener for merlin it's better to move to ocaml-eglot
+- X: We have an intern that will start working on the draft of refactoring and this will be integrated in vscode and emacs and subsequently neovim.
+- Gerard: Found a bug in tuareg. Where do I report it?
+- X: There's a repository for tuareg and it has a dedicated maintener. 
+- Nicolas: What is left of ocaml-mode or tuareg-mode that is still useful?
+- X: It's a complex question since the main goal of ocaml-lsp is not to deal with syntax highliting. We can think of one unique mode to deal with syntax highlighting like with rust. One of the nice features of emacs is how we can deal with alternatives.
+- Nicolas: What is the difference between ocaml-mode and tuareg-mode? Most users are confused with this.
+- X: Tuareg mode is huge with some specific features
+- Gerard: I saw you were using opam switch modes. what does it do? Can you change an opam switch from within emacs?
+- X: Yes exactly.
+- X: Does anyone have some features they feel are missing?
+- Gerard: Still new to OCaml
+- X: We have a repository which is fully open source and we are always looking to recieve feedback. You can open issues and send contributions.
+- Ulysse: Switching to ocaml-eglot will improve performance a lot.
+
+- X: I encourage everyone to upgrade to the lastest emacs (30) with lot of improvements (the eglot mode was a bit green when merged).
+
 ## 25/07/2024
 
 ### Present
